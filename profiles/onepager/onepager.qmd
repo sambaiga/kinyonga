@@ -1,0 +1,50 @@
+---
+# A one- or two-page explainer. The author and the contact line in the footer come from profile.yml.
+title: "Section IV explained: where should the fractions go?"
+subtitle: "An explainer of one section of a paper, with its derivation"
+date: today
+format: kinyonga-onepager-typst
+---
+
+::: key
+**In one sentence.** Say the whole page in one sentence first: what the section shows and why it matters. The rest of
+the page explains it step by step.
+:::
+
+# The idea, in plain words
+
+Start from what the reader already knows, then add one new idea. Define each symbol where it first appears: the
+error is the area $W_1$ between the true curve and the forecast's staircase.
+
+# The derivation, step by step
+
+Give each step its own line, so a reader can stop at the one that is not clear:
+
+$$
+W_1 \approx \frac{1}{4} \sum_{n=1}^{N} q(\hat\tau^n)\,(\Delta\tau^n)^2 .
+$$
+
+**Step 1.** Inside one interval the curve is almost a straight line. **Step 2.** The gap is two small triangles.
+**Step 3.** Summing over the intervals gives the formula above.
+
+::: {.grid columns="1fr 1fr"}
+::: {}
+![A figure in the left cell.](assets/mark.svg){width=55%}
+:::
+::: {}
+## What the figure shows
+A grid puts a figure beside the text that reads it. Each child div is a cell; without child divs, each block is a
+cell. Give the widths as `columns="1fr 1.2fr"` or a count, `columns="3"`.
+:::
+:::
+
+# What follows
+
+::: key
+**What follows.** End with what the section leads to: the question the next section, or the experiment, answers.
+:::
+
+::: sources
+Author, A. (2020), Title of the paper, *Journal* 1(2). Name every source the page rests on, and say which were read in
+full and which by abstract.
+:::

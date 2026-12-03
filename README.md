@@ -17,6 +17,7 @@ cd my-letter && uv sync && make check && make all
 | `letter` | A letterhead letter in Typst; sender and contact line from `profile.yml` | ready |
 | `cv` | An ATS-friendly CV from `cv.yml`: a tagged PDF that validates as PDF/UA (Typst) and an HTML page; `make ats` for an edition with spelled-out labels and no icons | ready |
 | `slides` | A reveal.js deck in the brand: cover, dividers, cards, key numbers, takeaway bar, tables; `make timing` adds up the `[m:ss]` marks of the speaker notes. The click-by-click PDF and the phone remote stay in `slides-template` (`slides clicks`, `slides remote`) and work on the rendered deck | ready |
+| `onepager` | A one- or two-page explainer in Typst: title and subtitle, a key box (`::: key`), numbered sections, figure grids (`::: {.grid columns="1fr 1fr"}`, each child div a cell) and a sources line (`::: sources`); author and contact in the footer from `profile.yml` | ready |
 | `book` | A book with chapters, figures, tables, equations, callouts and a bibliography in three editions: web (HTML), print (LaTeX with lualatex: cover, contents, running heads, back page) and a fast Typst review edition. `make book` renders the web and print editions, `make review` the Typst one. Print needs a LaTeX engine (`uv run quarto install tinytex`) and `rsvg-convert` (librsvg) for SVG figures | ready |
 
 ## What every project gets
@@ -31,7 +32,7 @@ cd my-letter && uv sync && make check && make all
 ```text
 brand.yml  kinyonga.yml  fonts/     the one brand, the contrast pairs, the vendored OFL fonts (Jost, Libre Franklin)
 tokens/                              generated from brand.yml: _tokens.scss, tokens.css, colors.typ, colors.tex
-_extensions/kinyonga-letter, -cv, -slides, -book/  one extension per document kind (Quarto allows one format per base format)
+_extensions/kinyonga-letter, -cv, -slides, -book, -onepager/  one extension per document kind (Quarto allows one format per base format)
 icons/                               Bootstrap Icons as SVG (MIT); sync ships brand-coloured copies with the CV extension
 shared/                              SCSS mixins (takeaway bar, card, key number) that the slides and the book share
 profiles/base, profiles/letter       real, runnable projects; the generator copies base, then the profile

@@ -1,7 +1,7 @@
 [project]
 name = "kinyonga"
 version = "0.1.1"
-description = "One generator for Quarto documents in one brand: CV, book, slides and letter"
+description = "One generator for Quarto documents in one brand: CV, book, slides, letter and one-pager"
 authors = [{ name = "sambaiga", email = "sambaiga@gmail.com" }]
 readme = "README.md"
 license = { text = "Apache-2.0" }
