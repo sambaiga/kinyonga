@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
@@ -28,6 +29,25 @@ def test_a_generated_letter_renders_in_the_brand_fonts(tmp_path: Path):
     assert "Title:           Application for the post of Senior Data Scientist" in info
     assert "sambaiga@gmail.com" in text
     assert "\N{EN DASH}" not in text
+
+
+@pytest.mark.skipif(shutil.which("uv") is None or shutil.which("pdftotext") is None, reason="needs uv and poppler")
+def test_a_generated_onepager_renders_its_blocks_in_the_brand_fonts(tmp_path: Path):
+    created = new_project(Project("my-explainer", "onepager"), tmp_path / "my-explainer", git=False)
+    subprocess.run(["uv", "sync"], cwd=created, check=True, capture_output=True)
+    subprocess.run(["make", "onepager"], cwd=created, check=True, capture_output=True)
+    pdf = created / "rendered_output" / "onepager.pdf"
+    fonts = subprocess.run(["pdffonts", str(pdf)], check=True, capture_output=True, text=True).stdout
+    assert "Jost" in fonts and "LibreFranklin" in fonts and "JetBrainsMono" in fonts
+    assert "Libertinus" not in fonts and "DejaVu" not in fonts
+    text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], check=True, capture_output=True, text=True).stdout
+    assert "In one sentence." in text and "Sources." in text  # the key box and the sources line
+    assert re.search(r"1\s+The idea, in plain words", text) and re.search(r"3\s+What follows", text)  # numbered
+    assert "What the figure shows" in text  # the second cell of the grid
+    assert "sambaiga@gmail.com" in text  # the footer reads profile.yml
+    info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True).stdout
+    assert "Title:           Section IV explained: where should the fractions go?" in info
+    assert "Pages:           1" in info
 
 
 @pytest.fixture(scope="module")

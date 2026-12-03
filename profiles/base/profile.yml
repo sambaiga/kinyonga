@@ -1,4 +1,4 @@
-# Who you are: read by every document of the project (letter, CV, slides) through `metadata-files`.
+# Who you are: read by every document of the project (letter, CV, slides, one-pager) through `metadata-files`.
 # The contact details sit under `identity` because names such as `website` and `email` mean something to Quarto.
 author: Sample Author
 identity:

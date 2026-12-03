@@ -91,3 +91,16 @@ def test_the_latex_cover_shows_a_finished_cover_alone_when_one_is_supplied(tmp_p
     cover = (created / "_extensions" / "kinyonga-book" / "latex" / "cover.tex").read_text(encoding="utf-8")
     assert "assets/cover-full.pdf" in cover
     assert cover.count("{") == cover.count("}")
+
+
+def test_a_new_onepager_project_has_its_page_filter_and_no_icons_and_passes_the_check(tmp_path: Path):
+    created = new_project(Project("my-explainer", "onepager"), tmp_path / "my-explainer", git=False)
+    page = (created / "onepager.qmd").read_text(encoding="utf-8")
+    assert "format: kinyonga-onepager-typst" in page
+    assert all(block in page for block in ("::: key", "::: sources", "::: {.grid"))
+    extension = created / "_extensions" / "kinyonga-onepager"
+    assert (extension / "filters" / "onepager.lua").is_file()
+    assert (extension / "typst" / "typst-show.typ").is_file()
+    assert (extension / "fonts" / "JetBrainsMono-Regular.ttf").is_file()
+    assert not (created / "icons").exists() and not (created / "shared").exists()
+    assert check_project(created) == []

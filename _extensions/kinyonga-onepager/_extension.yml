@@ -1,0 +1,42 @@
+# kinyonga one-pager: a one- or two-page explainer in the kinyonga brand, for Typst.
+#
+# A title, a key box (`::: key`), numbered sections, figure grids (`::: {.grid columns="1fr 1fr"}`) and a sources line
+# (`::: sources`). The filter turns the three divs into the functions of typst/typst-show.typ, which draws them from
+# the brand palette and fonts. One extension per document kind: Quarto splits `kinyonga-onepager-typst` at the last
+# hyphen. brand.yml, tokens/ and fonts/ here are copies written by `kinyonga sync`; never edit them.
+
+title: kinyonga one-pager
+author: sambaiga
+version: 0.1.1
+quarto-required: ">=1.9.0"
+
+contributes:
+  metadata:
+    project:
+      brand: brand.yml
+
+  formats:
+    typst:
+      papersize: a4
+      toc: false
+      number-sections: false
+      fig-cap-location: bottom
+      date-format: "D MMMM YYYY"
+      filters:
+        - filters/onepager.lua
+      template-partials:
+        - typst/typst-show.typ
+      format-resources:
+        - assets/logo.svg
+        - assets/logo-dark.svg
+        - assets/mark.svg
+        - fonts/Jost-Regular.ttf
+        - fonts/Jost-SemiBold.ttf
+        - fonts/Jost-Bold.ttf
+        - fonts/LibreFranklin-Regular.ttf
+        - fonts/LibreFranklin-Medium.ttf
+        - fonts/LibreFranklin-Italic.ttf
+        - fonts/LibreFranklin-SemiBold.ttf
+        - fonts/LibreFranklin-SemiBoldItalic.ttf
+        - fonts/JetBrainsMono-Regular.ttf
+        - fonts/JetBrainsMono-Bold.ttf

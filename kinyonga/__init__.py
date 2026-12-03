@@ -1,4 +1,4 @@
-"""One generator for Quarto documents in one brand: a CV, a book, slides and a letter."""
+"""One generator for Quarto documents in one brand: a CV, a book, slides, a letter and a one-pager."""
 
 from importlib.metadata import PackageNotFoundError, version
 
