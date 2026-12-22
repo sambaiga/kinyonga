@@ -10,6 +10,15 @@
   Five ready-made document types, one shared brand, and a one-command generator.
 </p>
 
+<p align="center">
+  <a href="https://github.com/sambaiga/kinyonga/actions/workflows/ci.yaml"><img alt="CI" src="https://github.com/sambaiga/kinyonga/actions/workflows/ci.yaml/badge.svg"></a>
+  <img alt="Python" src="https://img.shields.io/badge/python-3.12%20%7C%203.13-0369a1">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-0369a1"></a>
+  <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
+  <a href="https://github.com/astral-sh/uv"><img alt="uv" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json"></a>
+  <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/commits-conventional-1e293b"></a>
+</p>
+
 <table align="center">
   <tr>
     <td align="center"><a href="docs/images/letter.png"><img src="docs/images/letter.png" alt="Sample letter with a logo, the receiver's address and a signature" width="160"></a></td>
@@ -29,6 +38,13 @@
 
 <p align="center"><sub>These are the sample documents that Kinyonga creates. Click one to see it larger.</sub></p>
 
+<p align="center">
+  <a href="docs/samples/letter.pdf">Letter PDF</a> ·
+  <a href="docs/samples/cv.pdf">CV PDF</a> ·
+  <a href="docs/samples/onepager.pdf">One-pager PDF</a> ·
+  <a href="docs/samples/book.pdf">Book PDF (review edition)</a>
+</p>
+
 ## What is Kinyonga?
 
 *Kinyonga* is Swahili for **chameleon**, the animal that changes its colour to fit its surroundings but always stays the same animal.
@@ -38,6 +54,17 @@ Your documents can work the same way. A letter, a CV and a slide deck look diffe
 **In short:** Kinyonga is a starter kit for documents. You write the words. It takes care of the look.
 
 It uses [Quarto](https://quarto.org), a free tool that turns plain text files into PDFs, web pages and slides. Its sister project, [Kobe](https://github.com/sambaiga/kobe), does the same job for Python projects.
+
+### Built on
+
+<p>
+  <a href="https://quarto.org"><img alt="Quarto" src="https://img.shields.io/badge/Quarto-1e293b?logo=quarto&logoColor=white"></a>
+  <a href="https://typst.app"><img alt="Typst" src="https://img.shields.io/badge/Typst-1e293b?logo=typst&logoColor=white"></a>
+  <a href="https://www.latex-project.org"><img alt="LaTeX" src="https://img.shields.io/badge/LaTeX-1e293b?logo=latex&logoColor=white"></a>
+  <a href="https://revealjs.com"><img alt="reveal.js" src="https://img.shields.io/badge/reveal.js-1e293b?logo=revealdotjs&logoColor=white"></a>
+  <a href="https://docs.astral.sh/uv/"><img alt="uv" src="https://img.shields.io/badge/uv-1e293b?logo=uv&logoColor=white"></a>
+  <img alt="Python" src="https://img.shields.io/badge/Python-1e293b?logo=python&logoColor=white">
+</p>
 
 ## Who is it for?
 
@@ -49,7 +76,25 @@ It uses [Quarto](https://quarto.org), a free tool that turns plain text files in
 
 ## Quick start
 
-You need [uv](https://docs.astral.sh/uv/) installed. You do **not** need to install Quarto: each project installs the right version for itself.
+**Before you start: install uv and git**
+
+[uv](https://docs.astral.sh/uv/) is the tool that sets up Python, Quarto and every other dependency for you. It also provides `uvx`, which runs Kinyonga without installing it. You do **not** need to install Python or Quarto yourself: each project installs the right versions for itself.
+
+| Your system | Install uv with |
+|---|---|
+| **macOS or Linux** | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| **macOS with Homebrew** | `brew install uv` |
+| **Windows** | `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` |
+| **Windows with winget** | `winget install --id=astral-sh.uv -e` |
+
+Close and reopen your terminal, then check that it works:
+
+```bash
+uv --version
+```
+
+You also need [git](https://git-scm.com/downloads), because `uvx` downloads Kinyonga from GitHub. Other ways to install uv are on the [uv installation page](https://docs.astral.sh/uv/getting-started/installation/).
+
 
 **1. Create a project**
 
