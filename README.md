@@ -162,7 +162,7 @@ Pick a type with `--profile`:
 | **`cv`** | Job applications | PDF and web page | `cv.yml` | [PDF](docs/samples/cv.pdf) |
 | **`slides`** | Talks and lectures | Web slides | `deck.qmd` | [Image](docs/images/slides.png) |
 | **`onepager`** | Explaining one idea in a page or two | PDF | `onepager.qmd` | [PDF](docs/samples/onepager.pdf) |
-| **`book`** | Long work with chapters and references | Web book and PDF | `index.qmd`, `ch1.qmd` | [PDF](docs/samples/book.pdf) |
+| **`book`** | Long work with chapters and references | Web book and PDF | `index.qmd`, `ch1.qmd` | [PDF](docs/samples/book.pdf) (review edition) |
 
 Create your document with `make all`. For a book, use `make review` for a fast draft and `make book` for the final version (it builds the web and print editions together).
 
@@ -230,7 +230,7 @@ The print edition needs two more tools:
 
 - **The same result on every computer.** Each project uses one fixed version of Quarto.
 - **Mistakes are caught early.** `make check` finds missing fonts, colours that are hard to read, brand files that do not match, and spelling mistakes.
-- **GitHub checks too.** It creates your documents again on every pull request and every change to `main`.
+- **GitHub checks too.** Every new project comes with a GitHub workflow that creates your documents again on every pull request and every change to `main`.
 
 <details>
 <summary><strong>Technical details</strong></summary>
