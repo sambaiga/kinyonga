@@ -36,7 +36,7 @@
   </tr>
 </table>
 
-<p align="center"><sub>These are the sample documents that Kinyonga creates. Click one to see it larger.</sub></p>
+<p align="center"><sub>These are the sample documents that Kinyonga creates. Click one to see it larger, or <a href="https://sambaiga.github.io/kinyonga/">open the live samples</a>: the web book, the slides and the PDFs.</sub></p>
 
 ## What is Kinyonga?
 
@@ -160,9 +160,9 @@ Pick a type with `--profile`:
 |---|---|---|---|---|
 | **`letter`** | Formal letters with your letterhead | PDF | `letter.qmd` | [PDF](docs/samples/letter.pdf) |
 | **`cv`** | Job applications | PDF and web page | `cv.yml` | [PDF](docs/samples/cv.pdf) |
-| **`slides`** | Talks and lectures | Web slides | `deck.qmd` | [Image](docs/images/slides.png) |
+| **`slides`** | Talks and lectures | Web slides | `deck.qmd` | [Web slides](https://sambaiga.github.io/kinyonga/slides/deck.html) |
 | **`onepager`** | Explaining one idea in a page or two | PDF | `onepager.qmd` | [PDF](docs/samples/onepager.pdf) |
-| **`book`** | Long work with chapters and references | Web book and PDF | `index.qmd`, `ch1.qmd` | [PDF](docs/samples/book.pdf) (review edition) |
+| **`book`** | Long work with chapters and references | Web book and PDF | `index.qmd`, `ch1.qmd` | [Web book](https://sambaiga.github.io/kinyonga/book/), [PDF](docs/samples/book.pdf) (review edition) |
 
 Create your document with `make all`. For a book, use `make review` for a fast draft and `make book` for the final version (it builds the web and print editions together).
 
