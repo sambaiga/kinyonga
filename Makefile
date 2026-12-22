@@ -27,8 +27,8 @@ deps:  ## Unused and missing dependencies
 	uv run deptry .
 
 brand:  ## Write the tokens and brand copies from brand.yml, then check them
-	uv run python -m kinyonga sync
-	uv run python -m kinyonga check
+	uv run python -m kinyonga sync --project brand
+	uv run python -m kinyonga check --project brand
 
 check: lint typecheck deps brand versions test  ## Everything CI runs
 

@@ -32,13 +32,13 @@ packages = ["kinyonga"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "profiles" = "kinyonga/_data/profiles"
-"_extensions" = "kinyonga/_data/_extensions"
-"fonts" = "kinyonga/_data/fonts"
-"assets" = "kinyonga/_data/assets"
-"icons" = "kinyonga/_data/icons"
-"shared" = "kinyonga/_data/shared"
-"brand.yml" = "kinyonga/_data/brand.yml"
-"kinyonga.yml" = "kinyonga/_data/kinyonga.yml"
+"brand/_extensions" = "kinyonga/_data/_extensions"
+"brand/fonts" = "kinyonga/_data/fonts"
+"brand/assets" = "kinyonga/_data/assets"
+"brand/icons" = "kinyonga/_data/icons"
+"brand/shared" = "kinyonga/_data/shared"
+"brand/brand.yml" = "kinyonga/_data/brand.yml"
+"brand/kinyonga.yml" = "kinyonga/_data/kinyonga.yml"
 
 [dependency-groups]
 dev = [

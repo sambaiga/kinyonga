@@ -3,7 +3,7 @@ import shutil
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent / "brand"
 
 
 @pytest.fixture

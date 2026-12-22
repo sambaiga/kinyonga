@@ -21,7 +21,7 @@ from fontTools.ttLib import TTFont
 
 from kinyonga.brand import load_brand
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / "brand"
 TAGLINE = "one brand, every document"
 
 # Shapes on a 120 x 100 canvas.

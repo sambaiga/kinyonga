@@ -35,7 +35,7 @@ def mismatches(root: Path) -> list[str]:
     """
     expected = package_version(root)
     problems = []
-    for manifest in sorted((root / "_extensions").glob("*/_extension.yml")):
+    for manifest in sorted((root / "brand" / "_extensions").glob("*/_extension.yml")):
         match = VERSION.search(manifest.read_text(encoding="utf-8"))
         found = match.group(1) if match else None
         if found != expected:

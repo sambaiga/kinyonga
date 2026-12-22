@@ -69,13 +69,26 @@ def validate_name(name: str) -> str:
 
 
 def source_root() -> Path:
-    """Locate the folder that holds ``profiles``, ``_extensions``, ``fonts`` and ``brand.yml``.
+    """Locate the folder that holds ``profiles``.
 
     Returns:
         The packaged data folder of an installed copy, or the repository root of a source checkout.
     """
     packaged = Path(__file__).parent / "_data"
     return packaged if (packaged / "profiles").is_dir() else Path(__file__).resolve().parent.parent
+
+
+def brand_root() -> Path:
+    """Locate the folder that holds ``brand.yml``, ``kinyonga.yml``, the fonts, assets, icons and ``_extensions``.
+
+    In a source checkout this is ``brand/``, laid out like the root of a generated project, so that ``kinyonga sync``
+    and ``kinyonga check`` treat it as one. An installed copy keeps everything in one packaged data folder.
+
+    Returns:
+        The packaged data folder of an installed copy, or the ``brand`` folder of a source checkout.
+    """
+    packaged = Path(__file__).parent / "_data"
+    return packaged if (packaged / "profiles").is_dir() else Path(__file__).resolve().parent.parent / "brand"
 
 
 def _copy(source: Path, destination: Path) -> None:
@@ -138,17 +151,17 @@ def new_project(project: Project, destination: Path, *, git: bool = True) -> Pat
     if destination.exists():
         msg = f"{destination} already exists"
         raise FileExistsError(msg)
-    source = source_root()
+    source, brand = source_root(), brand_root()
     _copy(source / "profiles" / "base", destination)
     _copy(source / "profiles" / project.profile, destination)
     for name in ("brand.yml", "kinyonga.yml"):
-        shutil.copyfile(source / name, destination / name)
-    shutil.copytree(source / "fonts", destination / "fonts")
-    shutil.copytree(source / "assets", destination / "assets")
+        shutil.copyfile(brand / name, destination / name)
+    shutil.copytree(brand / "fonts", destination / "fonts")
+    shutil.copytree(brand / "assets", destination / "assets")
     for folder in PROFILE_FOLDERS.get(project.profile, ()):
-        shutil.copytree(source / folder, destination / folder)
+        shutil.copytree(brand / folder, destination / folder)
     _copy(
-        source / "_extensions" / f"kinyonga-{project.profile}",
+        brand / "_extensions" / f"kinyonga-{project.profile}",
         destination / "_extensions" / f"kinyonga-{project.profile}",
     )
     tools = destination / "tools" / "kn"

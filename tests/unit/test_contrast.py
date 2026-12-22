@@ -5,7 +5,7 @@ import pytest
 from kinyonga.brand import load_brand, load_settings
 from kinyonga.contrast import check_contrast, contrast_ratio, relative_luminance
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / "brand"
 
 
 def test_black_on_white_is_twenty_one_and_a_colour_on_itself_is_one():

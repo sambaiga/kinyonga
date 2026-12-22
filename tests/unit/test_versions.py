@@ -14,7 +14,7 @@ ROOT, mismatches, package_version = check_versions.ROOT, check_versions.mismatch
 
 def make_repo(tmp_path: Path, version: str) -> Path:
     (tmp_path / "pyproject.toml").write_text('[project]\nversion = "1.2.3"\n', encoding="utf-8")
-    extension = tmp_path / "_extensions" / "kinyonga-x"
+    extension = tmp_path / "brand" / "_extensions" / "kinyonga-x"
     extension.mkdir(parents=True)
     (extension / "_extension.yml").write_text(f"title: x\nversion: {version}\n", encoding="utf-8")
     return tmp_path
