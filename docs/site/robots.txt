@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sambaiga.github.io/kinyonga/sitemap.xml
