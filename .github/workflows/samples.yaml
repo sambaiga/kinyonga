@@ -58,7 +58,10 @@ jobs:
         run: |
           site="$RUNNER_TEMP/site"
           mkdir -p "$site/pdf" "$site/slides"
-          cp docs/site/index.html "$site/index.html"
+          cp docs/site/index.html docs/site/robots.txt docs/site/sitemap.xml "$site/"
+          mkdir -p "$site/images"
+          cp assets/favicon.svg "$site/favicon.svg"
+          cp docs/images/book.png "$site/images/book.png"
           cp "$RUNNER_TEMP/samples/sample-letter/rendered_output/letter.pdf" "$site/pdf/"
           cp "$RUNNER_TEMP/samples/sample-cv/rendered_output/cv.pdf" "$site/pdf/"
           cp "$RUNNER_TEMP/samples/sample-onepager/rendered_output/onepager.pdf" "$site/pdf/"

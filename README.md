@@ -7,7 +7,7 @@
 
 <p align="center">
   <strong>Start every new document already looking right.</strong><br>
-  Five ready-made document types, one shared brand, and a one-command generator.
+  Five ready-made Quarto templates (CV, letter, slides, one-pager and book), one shared brand, and a one-command generator.
 </p>
 
 <p align="center">
