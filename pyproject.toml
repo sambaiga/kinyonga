@@ -4,6 +4,7 @@ version = "0.1.1"
 description = "One generator for Quarto documents in one brand: CV, book, slides, letter and one-pager"
 authors = [{ name = "sambaiga", email = "sambaiga@gmail.com" }]
 readme = "README.md"
+keywords = ["quarto", "typst", "latex", "revealjs", "cv", "resume", "letter", "slides", "one-pager", "book", "template", "brand", "starter-kit"]
 license = { text = "Apache-2.0" }
 requires-python = ">=3.12"
 classifiers = [

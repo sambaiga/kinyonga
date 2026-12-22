@@ -1,49 +1,271 @@
-<p align="center"><em>kinyonga</em>: a chameleon in four colours, one for each kind of document.</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" alt="kinyonga: one brand, every document" width="480">
+  </picture>
+</p>
 
-*Kinyonga* is Swahili for chameleon, the animal that changes its colour to fit every surrounding and stays the same animal. This repository is where a new document project starts: a generator, one brand, and a ready Quarto project for each kind of document. It follows [kobe](https://github.com/sambaiga/kobe), which does the same for Python projects.
+<p align="center">
+  <strong>Start every new document already looking right.</strong><br>
+  Five ready-made Quarto templates (CV, letter, slides, one-pager and book), one shared brand, and a one-command generator.
+</p>
 
-```bash
-uv run python new.py my-letter --profile letter          # from a clone, exactly as in kobe
-uvx --from git+https://github.com/sambaiga/kinyonga kinyonga new my-letter --profile letter
-cd my-letter && uv sync && make check && make all
-```
+<p align="center">
+  <a href="https://github.com/sambaiga/kinyonga/actions/workflows/ci.yaml"><img alt="CI" src="https://github.com/sambaiga/kinyonga/actions/workflows/ci.yaml/badge.svg"></a>
+  <img alt="Python" src="https://img.shields.io/badge/python-3.12%20%7C%203.13-0369a1">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-0369a1"></a>
+  <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
+  <a href="https://github.com/astral-sh/uv"><img alt="uv" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json"></a>
+  <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/commits-conventional-1e293b"></a>
+</p>
 
-`uv sync` installs the pinned Quarto too, so a project renders the same on a machine that never had Quarto.
+<table align="center">
+  <tr>
+    <td align="center"><a href="docs/images/letter.png"><img src="docs/images/letter.png" alt="Sample letter with a logo, the receiver's address and a signature" width="160"></a></td>
+    <td align="center"><a href="docs/images/cv.png"><img src="docs/images/cv.png" alt="Sample CV with a summary, experience, education and skills" width="160"></a></td>
+    <td align="center"><a href="docs/images/slides.png"><img src="docs/images/slides.png" alt="Two sample slides: a blue divider and a slide with a chart" width="160"></a></td>
+    <td align="center"><a href="docs/images/onepager.png"><img src="docs/images/onepager.png" alt="Sample one-page explainer with numbered sections and a figure" width="160"></a></td>
+    <td align="center"><a href="docs/images/book.png"><img src="docs/images/book.png" alt="Sample book chapter with a chart, a table and a remark box" width="160"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Letter</strong><br><sub>PDF</sub></td>
+    <td align="center"><strong>CV</strong><br><sub>PDF and web</sub></td>
+    <td align="center"><strong>Slides</strong><br><sub>Web slides</sub></td>
+    <td align="center"><strong>One-pager</strong><br><sub>PDF</sub></td>
+    <td align="center"><strong>Book</strong><br><sub>Web and PDF</sub></td>
+  </tr>
+</table>
 
-## Profiles
+<p align="center"><sub>These are the sample documents that Kinyonga creates. Click one to see it larger.</sub></p>
 
-| Profile | Gives you | Status |
+## What is Kinyonga?
+
+*Kinyonga* is Swahili for **chameleon**, the animal that changes its colour to fit its surroundings but always stays the same animal.
+
+Your documents can work the same way. A letter, a CV, a slide deck and a book look different, yet the people who receive them should see at once that they come from the same person or team. With Kinyonga you set your logo, colours, fonts and contact details once, and every document follows.
+
+| You set once | In | It then appears in |
 |---|---|---|
-| `letter` | A letterhead letter in Typst; sender and contact line from `profile.yml` | ready |
-| `cv` | An ATS-friendly CV from `cv.yml`: a tagged PDF that validates as PDF/UA (Typst) and an HTML page; `make ats` for an edition with spelled-out labels and no icons | ready |
-| `slides` | A reveal.js deck in the brand: cover, dividers, cards, key numbers, takeaway bar, tables; `make timing` adds up the `[m:ss]` marks of the speaker notes. The click-by-click PDF and the phone remote stay in `slides-template` (`slides clicks`, `slides remote`) and work on the rendered deck | ready |
-| `onepager` | A one- or two-page explainer in Typst: title and subtitle, a key box (`::: key`), numbered sections, figure grids (`::: {.grid columns="1fr 1fr"}`, each child div a cell) and a sources line (`::: sources`); author and contact in the footer from `profile.yml` | ready |
-| `book` | A book with chapters, figures, tables, equations, callouts and a bibliography in three editions: web (HTML), print (LaTeX with lualatex: cover, contents, running heads, back page) and a fast Typst review edition. `make book` renders the web and print editions, `make review` the Typst one. Print needs a LaTeX engine (`uv run quarto install tinytex`) and `rsvg-convert` (librsvg) for SVG figures | ready |
+| **Logo** | `brand.yml` | Letter, CV, slides, one-pager and book |
+| **Colours** | `brand.yml` | Every document: headings, links, tables, boxes and slides |
+| **Fonts** | `brand.yml` | Every document, in print and on screen (Jost for headings, Libre Franklin for text) |
+| **Name and contact details** | `profile.yml` | Letter, CV and one-pager |
 
-## What every project gets
+Change a colour or swap the logo, run `make sync`, and the next document you create carries the change. A check (`make check`) fails if a copy of the brand drifts, if a font is missing or if a text colour is hard to read, so the documents stay consistent.
 
-- **One brand.** `brand.yml` is the only place a colour, font or logo is written. Quarto 1.6+ reads it natively for Typst, HTML and reveal.js; `make sync` generates the token files LaTeX, SCSS and CSS need and copies the brand, tokens and fonts into each extension, so an extension also works alone with `quarto add`.
-- **One identity.** `profile.yml` holds your name, email and links; every document reads it (under `identity`, because `website` and `profile` mean something to Quarto).
-- **A pinned toolchain.** `quarto-cli>=1.11,<1.12` in `pyproject.toml`, `uv.lock` committed, `make` targets discovered from the `.qmd` files.
-- **Checks.** `make check`: brand copies equal `brand.yml`, tokens current, fonts present and listed in `format-resources`, WCAG AA contrast of the text and background pairs in `kinyonga.yml`, spelling. Hooks (prek), a commit-message rule that rejects AI trailers, and a CI workflow that renders every document.
+**In short:** Kinyonga is a starter kit for documents. You write the words. It takes care of the look.
 
-## In this repository
+It uses [Quarto](https://quarto.org), a free tool that turns plain text files into PDFs, web pages and slides. Its sister project, [Kobe](https://github.com/sambaiga/kobe), does the same job for Python projects.
 
-```text
-brand.yml  kinyonga.yml  fonts/     the one brand, the contrast pairs, the vendored OFL fonts (Jost, Libre Franklin)
-tokens/                              generated from brand.yml: _tokens.scss, tokens.css, colors.typ, colors.tex
-_extensions/kinyonga-letter, -cv, -slides, -book, -onepager/  one extension per document kind (Quarto allows one format per base format)
-icons/                               Bootstrap Icons as SVG (MIT); sync ships brand-coloured copies with the CV extension
-shared/                              SCSS mixins (takeaway bar, card, key number) that the slides and the book share
-profiles/base, profiles/letter       real, runnable projects; the generator copies base, then the profile
-kinyonga/                            the generator and the brand tools (sync, check, contrast), with tests
-```
+### Built on
 
-`make check` runs ruff, ty, deptry, the brand check and the fast tests; `make verify` generates each profile, renders it with the pinned Quarto and checks the PDF fonts and text.
+<p>
+  <a href="https://quarto.org"><img alt="Quarto" src="https://img.shields.io/badge/Quarto-1e293b?logo=quarto&logoColor=white"></a>
+  <a href="https://typst.app"><img alt="Typst" src="https://img.shields.io/badge/Typst-1e293b?logo=typst&logoColor=white"></a>
+  <a href="https://www.latex-project.org"><img alt="LaTeX" src="https://img.shields.io/badge/LaTeX-1e293b?logo=latex&logoColor=white"></a>
+  <a href="https://revealjs.com"><img alt="reveal.js" src="https://img.shields.io/badge/reveal.js-1e293b?logo=revealdotjs&logoColor=white"></a>
+  <a href="https://docs.astral.sh/uv/"><img alt="uv" src="https://img.shields.io/badge/uv-1e293b?logo=uv&logoColor=white"></a>
+  <img alt="Python" src="https://img.shields.io/badge/Python-1e293b?logo=python&logoColor=white">
+</p>
 
-## Release
+## Who is it for?
+
+| If you are... | Kinyonga gives you... |
+|:--|:--|
+| **A job seeker** | A matching CV and cover letter, with a CV that hiring software can read |
+| **A researcher or student** | Slides, one-page summaries and full books that share one style |
+| **A team lead** | One brand file, so every document from the team looks the same |
+
+## Quick start
+
+**Before you start: install uv and git**
+
+[uv](https://docs.astral.sh/uv/getting-started/installation/) is the tool that sets up Python, Quarto and every other dependency for you. It also provides `uvx`, which runs Kinyonga without installing it. You do **not** need to install Python or Quarto yourself: each project installs the right versions for itself. Follow the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/) for your system, then check that it works with `uv --version`.
+
+You also need [git](https://git-scm.com/downloads), because `uvx` downloads Kinyonga from GitHub.
+
+**1. Create a project**
 
 ```bash
-uv run cz bump --changelog   # bumps the version, writes CHANGELOG.md, tags vX.Y.Z
-git push --follow-tags       # the tag starts .github/workflows/publish_pypi.yaml
+uvx --from git+https://github.com/sambaiga/kinyonga kinyonga new my-letter --profile letter --author "Your Name" --email you@example.org
 ```
+
+This needs no clone. It creates the folder `my-letter` with everything inside.
+
+<details>
+<summary><strong>Prefer to clone the repository first?</strong></summary>
+
+<br>
+
+```bash
+git clone https://github.com/sambaiga/kinyonga
+cd kinyonga
+uv run python new.py my-letter --profile letter --author "Your Name" --email you@example.org
+```
+
+</details>
+
+**2. Make your first PDF**
+
+```bash
+cd my-letter
+uv sync        # install everything, Quarto included
+make check     # check the brand, fonts, colours and spelling
+make all       # create the document
+```
+
+Your letter is now in `rendered_output/letter.pdf`.
+
+**3. Make it yours**
+
+| Edit this file | To change |
+|---|---|
+| `letter.qmd` | The words of your letter |
+| `profile.yml` | Your name, email, phone and links |
+| `brand.yml` | Colours, fonts and logo (run `make sync` afterwards) |
+
+Run `make preview` to see your changes live as you write.
+
+<details>
+<summary><strong>On Windows</strong></summary>
+
+<br>
+
+Step 1 works as written, because `uvx` runs on Windows. The `make` command is not installed on Windows by default. You have three choices:
+
+- **WSL.** Use the Windows Subsystem for Linux and follow this guide unchanged.
+- **Install make.** For example `winget install ezwinports.make`, then use `make` as shown.
+- **Skip make.** Every `make` command is a short `uv run` command. Run it from the project folder:
+
+| Instead of | Run |
+|---|---|
+| `make sync` | `uv run python -m tools.kn sync` |
+| `make check` | `uv run python -m tools.kn check` and then `uv run codespell` |
+| `make all` | `uv run quarto render letter.qmd` (use the name of your own file) |
+| `make preview` | `uv run quarto preview letter.qmd` |
+| `make book` | `uv run quarto render` |
+| `make review` | `uv run quarto render --profile review --to kinyonga-book-typst` |
+| `make ats` | `uv run quarto render cv.qmd --to kinyonga-cv-typst -M ats:true -o cv-ats.pdf` |
+| `make timing` | `uv run python -m tools.kn timing deck.qmd` |
+
+`make press` and `make clean` use Unix tools, so on Windows use WSL for them. We have tested these commands on macOS only.
+
+</details>
+
+## Choose your document
+
+Pick a type with `--profile`:
+
+| Profile | Best for | You get | You write in | Sample |
+|---|---|---|---|---|
+| **`letter`** | Formal letters with your letterhead | PDF | `letter.qmd` | [PDF](docs/samples/letter.pdf) |
+| **`cv`** | Job applications | PDF and web page | `cv.yml` | [PDF](docs/samples/cv.pdf) |
+| **`slides`** | Talks and lectures | Web slides | `deck.qmd` | [Image](docs/images/slides.png) |
+| **`onepager`** | Explaining one idea in a page or two | PDF | `onepager.qmd` | [PDF](docs/samples/onepager.pdf) |
+| **`book`** | Long work with chapters and references | Web book and PDF | `index.qmd`, `ch1.qmd` | [PDF](docs/samples/book.pdf) (review edition) |
+
+Create your document with `make all`. For a book, use `make review` for a fast draft and `make book` for the final version (it builds the web and print editions together).
+
+<details>
+<summary><strong>More about the <code>cv</code> profile</strong></summary>
+
+<br>
+
+- You write your details once in `cv.yml`. The PDF and the web page are both made from it.
+- The PDF meets the PDF/UA accessibility standard, so screen readers can follow it.
+- `make ats` creates an extra version for applicant tracking systems (ATS, the software many employers use to read CVs). It uses written labels instead of icons.
+
+</details>
+
+<details>
+<summary><strong>More about the <code>slides</code> profile</strong></summary>
+
+<br>
+
+- Built with reveal.js, so the slides open in any web browser.
+- Comes with a cover, section dividers, cards, key numbers, a takeaway bar and tables.
+- `make timing` adds up your planned speaking time. Write a time such as `[1:30]` in the speaker notes of each slide.
+- The click-by-click PDF (`slides clicks`) and the phone remote (`slides remote`) are in the separate `slides-template` project. Both work on the finished deck.
+
+</details>
+
+<details>
+<summary><strong>More about the <code>onepager</code> profile</strong></summary>
+
+<br>
+
+It has a title and subtitle, numbered sections, and your name and contact details in the footer. You can also add these blocks:
+
+| Block | Write |
+|---|---|
+| Key message box | `::: key` |
+| Figures side by side | `::: {.grid columns="1fr 1fr"}`, with one inner block for each figure |
+| Line of sources | `::: sources` |
+
+</details>
+
+<details>
+<summary><strong>More about the <code>book</code> profile</strong></summary>
+
+<br>
+
+A book comes in three editions:
+
+| Edition | Command | Best for |
+|---|---|---|
+| **Web** (HTML) | `make book` | Reading online |
+| **Print** (LaTeX PDF) | `make book` (same command) | The final version, with cover, contents, running heads and back page |
+| **Review** (Typst PDF) | `make review` | Fast drafts while you write |
+
+The print edition needs two more tools:
+
+- A LaTeX engine: `uv run quarto install tinytex`
+- `rsvg-convert`, from the librsvg package, for SVG figures
+
+`make press` turns the print edition into a CMYK PDF for a printing company. It needs Ghostscript.
+
+</details>
+
+## How it keeps documents consistent
+
+- **The same result on every computer.** Each project uses one fixed version of Quarto.
+- **Mistakes are caught early.** `make check` finds missing fonts, colours that are hard to read, brand files that do not match, and spelling mistakes.
+- **GitHub checks too.** Every new project comes with a GitHub workflow that creates your documents again on every pull request and every change to `main`.
+
+<details>
+<summary><strong>Technical details</strong></summary>
+
+<br>
+
+**Brand**
+- Quarto reads `brand.yml` directly for Typst, HTML and reveal.js.
+- `make sync` writes the colour files that LaTeX, SCSS and CSS need. It also copies the brand and fonts into the extension.
+
+**Identity**
+- Contact details sit under `identity` in `profile.yml`, because Quarto already uses names such as `website` and `profile` for other things.
+
+**Fixed versions**
+- `quarto-cli>=1.11,<1.12` is set in `pyproject.toml`. Commit the `uv.lock` file that `uv sync` creates.
+- `make` finds your `.qmd` files by itself, so `make letter` works as soon as `letter.qmd` exists.
+
+**Checks**
+- Every copy of the brand matches `brand.yml`, and the colour files are up to date.
+- All fonts are present and listed in `format-resources`.
+- The text and background colours in `kinyonga.yml` meet the WCAG AA contrast standard.
+- `make hooks` turns on checks before each commit, using `prek`. One of them rejects commit messages with AI co-author lines.
+
+</details>
+
+## Good to know
+
+- **A new project is a snapshot.** It does not update when Kinyonga changes. To update an older project, compare it with a newly created one.
+- **Add your own name.** Without `--author` and `--email`, a new project uses the details of Kinyonga's author. You can correct them later in `profile.yml`.
+- **Project names** use lower-case letters, numbers and single hyphens, such as `my-cv`.
+
+## Contributing
+
+Want to change Kinyonga itself? See [CONTRIBUTING.md](CONTRIBUTING.md) for the setup, the folder guide and the release steps.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE). Fonts, icons and templates made by others are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
