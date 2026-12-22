@@ -35,20 +35,22 @@ make hooks     # turn on the checks before each commit
 
 | Folder or file | What it holds |
 |---|---|
-| `brand.yml` | The one place for colours, fonts and logo |
-| `kinyonga.yml` | The colour pairs that the contrast check tests |
+| `brand/` | The brand and the Quarto designs, laid out like the root of a generated project (see below) |
+| `brand/brand.yml` | The one place for colours, fonts and logo |
+| `brand/kinyonga.yml` | The colour pairs that the contrast check tests |
+| `brand/_extensions/` | The Quarto design of each document type |
+| `brand/assets/`, `brand/fonts/`, `brand/icons/` | Logos, fonts and icons |
+| `brand/shared/` | Styles used by both the slides and the book |
+| `brand/tokens/` | Colour files made from `brand.yml`. Do not edit these by hand |
 | `profiles/` | The starting files of each document type, plus `base`, which they all share |
-| `_extensions/` | The Quarto design of each document type |
 | `kinyonga/` | The Python code: the generator and the brand tools |
-| `assets/`, `fonts/`, `icons/` | Logos, fonts and icons |
-| `shared/` | Styles used by both the slides and the book |
-| `tokens/` | Colour files made from `brand.yml`. Do not edit these by hand |
-| `docs/images/` | The sample pictures in the README |
 | `config/` | Settings for the spelling and secret-scanning checks |
 | `skills/` | The Claude skill for this kit. Run `skills/install.sh` to link it into `~/.claude/skills` |
 | `tests/` | The tests |
 
-Files in `assets/` are copied into every new project, so keep README pictures in `docs/images/`.
+`brand/` has the same shape as a generated project, so `kinyonga sync` and `kinyonga check` work on it exactly as they do in a new project (`make brand` runs them with `--project brand`).
+
+Files in `brand/assets/` are copied into every new project, so keep README pictures in `docs/images/`.
 
 The logos are drawn by a script. To change them, edit `scripts/branding/make_logos.py`, run `uv run python scripts/branding/make_logos.py`, then run `make brand`.
 

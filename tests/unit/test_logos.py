@@ -28,7 +28,7 @@ def test_the_set_is_written_and_self_contained(logos, tmp_path: Path):
 
 
 def test_every_colour_comes_from_the_brand(logos, tmp_path: Path):
-    brand = load_brand(ROOT / "brand.yml")
+    brand = load_brand(ROOT / "brand" / "brand.yml")
     allowed = set(brand.palette.values())
     for path in logos.write_all(tmp_path):
         used = {colour.upper() for colour in re.findall(r"#[0-9A-Fa-f]{6}", path.read_text(encoding="utf-8"))}
@@ -36,13 +36,13 @@ def test_every_colour_comes_from_the_brand(logos, tmp_path: Path):
 
 
 def test_the_dark_lockup_keeps_the_branch_visible(logos):
-    brand = load_brand(ROOT / "brand.yml")
+    brand = load_brand(ROOT / "brand" / "brand.yml")
     assert brand.colour("ink") not in logos.mark_group(brand, dark=True).split("stroke=")[1]
-    assert logos.lockup(brand, ROOT / "fonts", dark=True).count(brand.colour("white")) >= 1
+    assert logos.lockup(brand, ROOT / "brand" / "fonts", dark=True).count(brand.colour("white")) >= 1
 
 
 def test_the_four_patches_are_four_different_colours(logos):
-    brand = load_brand(ROOT / "brand.yml")
+    brand = load_brand(ROOT / "brand" / "brand.yml")
     patches = re.findall(r'<rect x="\d+" y="10" width="\d+" height="70" fill="(#[0-9A-F]{6})"', logos.mark_group(brand))
     assert len(patches) == 4
     assert len(set(patches)) == 4

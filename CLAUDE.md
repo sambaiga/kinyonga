@@ -21,7 +21,7 @@ Run Python and pytest as `uv run ...`. Never edit `uv.lock` by hand: change `pyp
 
 ## Rules that every change follows
 
-1. **Correct first,** then measured, then fast. `brand.yml` is the only place a colour, font or logo is written; after editing it run `make brand`, and never edit `tokens/` or an extension's `brand.yml`, `tokens/` or `fonts/` by hand.
+1. **Correct first,** then measured, then fast. `brand/brand.yml` is the only place a colour, font or logo is written; after editing it run `make brand`, and never edit `tokens/` or an extension's `brand.yml`, `tokens/` or `fonts/` by hand.
 2. **One focus per module,** said in its docstring; declarations, pure computation, I/O and command-line code live in
    separate modules; imports point one way.
 3. **Names are plain and descriptive.** No `df`, `rng`, `tr`, `te`, `s`, `t`, `f`, `g`, `r`; no needless underscores.

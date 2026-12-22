@@ -3,7 +3,7 @@ from pathlib import Path
 from kinyonga.brand import load_brand
 from kinyonga.tokens import FILES, check_tokens, render_tokens, write_tokens
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / "brand"
 
 
 def test_every_file_names_every_palette_colour_and_role():

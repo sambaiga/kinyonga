@@ -4,7 +4,7 @@ import pytest
 
 from kinyonga.brand import BrandError, load_brand, load_settings, missing_fonts
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / "brand"
 
 
 def write(path: Path, text: str) -> Path:
