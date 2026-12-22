@@ -80,23 +80,9 @@ It uses [Quarto](https://quarto.org), a free tool that turns plain text files in
 
 **Before you start: install uv and git**
 
-[uv](https://docs.astral.sh/uv/) is the tool that sets up Python, Quarto and every other dependency for you. It also provides `uvx`, which runs Kinyonga without installing it. You do **not** need to install Python or Quarto yourself: each project installs the right versions for itself.
+[uv](https://docs.astral.sh/uv/getting-started/installation/) is the tool that sets up Python, Quarto and every other dependency for you. It also provides `uvx`, which runs Kinyonga without installing it. You do **not** need to install Python or Quarto yourself: each project installs the right versions for itself. Follow the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/) for your system, then check that it works with `uv --version`.
 
-| Your system | Install uv with |
-|---|---|
-| **macOS or Linux** | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
-| **macOS with Homebrew** | `brew install uv` |
-| **Windows** | `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` |
-| **Windows with winget** | `winget install --id=astral-sh.uv -e` |
-
-Close and reopen your terminal, then check that it works:
-
-```bash
-uv --version
-```
-
-You also need [git](https://git-scm.com/downloads), because `uvx` downloads Kinyonga from GitHub. Other ways to install uv are on the [uv installation page](https://docs.astral.sh/uv/getting-started/installation/).
-
+You also need [git](https://git-scm.com/downloads), because `uvx` downloads Kinyonga from GitHub.
 
 **1. Create a project**
 
