@@ -1,0 +1,88 @@
+name: Samples site
+
+# Builds the sample documents of every profile from the current main and publishes them with GitHub Pages:
+# the web book, the slides and the PDFs. A pull request builds the site without publishing it.
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+on:
+  push:
+    branches:
+      - main
+    tags-ignore:
+      - "v*"
+  pull_request:
+    paths:
+      - "profiles/**"
+      - "brand/**"
+      - "docs/site/**"
+      - ".github/workflows/samples.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@cec208311dfd045dd5311c1add060b2062131d57  # v8.0.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+      - name: Create a project of each profile
+        run: |
+          mkdir -p "$RUNNER_TEMP/samples"
+          for profile in letter cv onepager slides book; do
+            uv run --project . python -m kinyonga new "sample-$profile" --profile "$profile" --dest "$RUNNER_TEMP/samples" --no-git
+          done
+      - name: Render the letter, the CV, the one-pager and the slides
+        run: |
+          for profile in letter cv onepager slides; do
+            (cd "$RUNNER_TEMP/samples/sample-$profile" && uv sync && uv run quarto render)
+          done
+      - name: Render the web edition of the book
+        run: |
+          cd "$RUNNER_TEMP/samples/sample-book"
+          uv sync
+          uv run quarto render --to kinyonga-book-html
+      - name: Assemble the site
+        run: |
+          site="$RUNNER_TEMP/site"
+          mkdir -p "$site/pdf" "$site/slides"
+          cp docs/site/index.html docs/site/robots.txt docs/site/sitemap.xml "$site/"
+          mkdir -p "$site/images"
+          cp brand/assets/favicon.svg "$site/favicon.svg"
+          cp docs/images/book.png "$site/images/book.png"
+          cp "$RUNNER_TEMP/samples/sample-letter/rendered_output/letter.pdf" "$site/pdf/"
+          cp "$RUNNER_TEMP/samples/sample-cv/rendered_output/cv.pdf" "$site/pdf/"
+          cp "$RUNNER_TEMP/samples/sample-onepager/rendered_output/onepager.pdf" "$site/pdf/"
+          cp -R "$RUNNER_TEMP/samples/sample-slides/rendered_output/." "$site/slides/"
+          cp -R "$RUNNER_TEMP/samples/sample-book/rendered_output" "$site/book"
+          touch "$site/.nojekyll"
+          echo "SITE=$site" >> "$GITHUB_ENV"
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3
+        with:
+          path: ${{ env.SITE }}
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4
