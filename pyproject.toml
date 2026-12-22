@@ -138,7 +138,7 @@ skips = [
 
 [tool.codespell]
 skip = "*.ipynb,*.csv,*.json,*.ttf,*.pdf,*.svg,uv.lock,tokens,fonts,assets"
-ignore-words = "codespell.ignore"
+ignore-words = "config/codespell.ignore"
 
 [tool.commitizen]
 name = "cz_conventional_commits"

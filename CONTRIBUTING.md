@@ -44,6 +44,8 @@ make hooks     # turn on the checks before each commit
 | `shared/` | Styles used by both the slides and the book |
 | `tokens/` | Colour files made from `brand.yml`. Do not edit these by hand |
 | `docs/images/` | The sample pictures in the README |
+| `config/` | Settings for the spelling and secret-scanning checks |
+| `skills/` | The Claude skill for this kit. Run `skills/install.sh` to link it into `~/.claude/skills` |
 | `tests/` | The tests |
 
 Files in `assets/` are copied into every new project, so keep README pictures in `docs/images/`.
