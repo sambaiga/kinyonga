@@ -93,6 +93,32 @@ Your letter is now in `rendered_output/letter.pdf`.
 
 Run `make preview` to see your changes live as you write.
 
+<details>
+<summary><strong>On Windows</strong></summary>
+
+<br>
+
+Step 1 works as written, because `uvx` runs on Windows. The `make` command is not installed on Windows by default. You have three choices:
+
+- **WSL.** Use the Windows Subsystem for Linux and follow this guide unchanged.
+- **Install make.** For example `winget install ezwinports.make`, then use `make` as shown.
+- **Skip make.** Every `make` command is a short `uv run` command. Run it from the project folder:
+
+| Instead of | Run |
+|---|---|
+| `make sync` | `uv run python -m tools.kn sync` |
+| `make check` | `uv run python -m tools.kn check` and then `uv run codespell` |
+| `make all` | `uv run quarto render letter.qmd` (use the name of your own file) |
+| `make preview` | `uv run quarto preview letter.qmd` |
+| `make book` | `uv run quarto render` |
+| `make review` | `uv run quarto render --profile review --to kinyonga-book-typst` |
+| `make ats` | `uv run quarto render cv.qmd --to kinyonga-cv-typst -M ats:true -o cv-ats.pdf` |
+| `make timing` | `uv run python -m tools.kn timing deck.qmd` |
+
+`make press` and `make clean` use Unix tools, so on Windows use WSL for them. We have tested these commands on macOS only.
+
+</details>
+
 ## Choose your document
 
 Pick a type with `--profile`:
