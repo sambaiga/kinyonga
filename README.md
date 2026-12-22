@@ -28,28 +28,30 @@
     <td align="center"><a href="docs/images/book.png"><img src="docs/images/book.png" alt="Sample book chapter with a chart, a table and a remark box" width="160"></a></td>
   </tr>
   <tr>
-    <td align="center"><strong>Letter</strong></td>
-    <td align="center"><strong>CV</strong></td>
-    <td align="center"><strong>Slides</strong></td>
-    <td align="center"><strong>One-pager</strong></td>
-    <td align="center"><strong>Book</strong></td>
+    <td align="center"><strong>Letter</strong><br><sub>PDF</sub></td>
+    <td align="center"><strong>CV</strong><br><sub>PDF and web</sub></td>
+    <td align="center"><strong>Slides</strong><br><sub>Web slides</sub></td>
+    <td align="center"><strong>One-pager</strong><br><sub>PDF</sub></td>
+    <td align="center"><strong>Book</strong><br><sub>Web and PDF</sub></td>
   </tr>
 </table>
 
 <p align="center"><sub>These are the sample documents that Kinyonga creates. Click one to see it larger.</sub></p>
 
-<p align="center">
-  <a href="docs/samples/letter.pdf">Letter PDF</a> ·
-  <a href="docs/samples/cv.pdf">CV PDF</a> ·
-  <a href="docs/samples/onepager.pdf">One-pager PDF</a> ·
-  <a href="docs/samples/book.pdf">Book PDF (review edition)</a>
-</p>
-
 ## What is Kinyonga?
 
 *Kinyonga* is Swahili for **chameleon**, the animal that changes its colour to fit its surroundings but always stays the same animal.
 
-Your documents can work the same way. A letter, a CV and a slide deck look different, but they should all clearly come from the same person or team. With Kinyonga you set your fonts, colours and logo once, and every document follows.
+Your documents can work the same way. A letter, a CV, a slide deck and a book look different, yet the people who receive them should see at once that they come from the same person or team. With Kinyonga you set your logo, colours, fonts and contact details once, and every document follows.
+
+| You set once | In | It then appears in |
+|---|---|---|
+| **Logo** | `brand.yml` | Letter, CV, slides, one-pager and book |
+| **Colours** | `brand.yml` | Every document: headings, links, tables, boxes and slides |
+| **Fonts** | `brand.yml` | Every document, in print and on screen (Jost for headings, Libre Franklin for text) |
+| **Name and contact details** | `profile.yml` | Letter, CV and one-pager |
+
+Change a colour or swap the logo, run `make sync`, and the next document you create carries the change. A check (`make check`) fails if a copy of the brand drifts, if a font is missing or if a text colour is hard to read, so the documents stay consistent.
 
 **In short:** Kinyonga is a starter kit for documents. You write the words. It takes care of the look.
 
@@ -69,7 +71,7 @@ It uses [Quarto](https://quarto.org), a free tool that turns plain text files in
 ## Who is it for?
 
 | If you are... | Kinyonga gives you... |
-|---|---|
+|:--|:--|
 | **A job seeker** | A matching CV and cover letter, with a CV that hiring software can read |
 | **A researcher or student** | Slides, one-page summaries and full books that share one style |
 | **A team lead** | One brand file, so every document from the team looks the same |
@@ -168,13 +170,13 @@ Step 1 works as written, because `uvx` runs on Windows. The `make` command is no
 
 Pick a type with `--profile`:
 
-| Profile | Best for | You get | Write in |
-|---|---|---|---|
-| **`letter`** | Formal letters with your letterhead | PDF | `letter.qmd` |
-| **`cv`** | Job applications | PDF and web page | `cv.yml` |
-| **`slides`** | Talks and lectures | Web slides | `deck.qmd` |
-| **`onepager`** | Explaining one idea in a page or two | PDF | `onepager.qmd` |
-| **`book`** | Long work with chapters and references | Web book and PDF | `index.qmd`, `ch1.qmd` |
+| Profile | Best for | You get | You write in | Sample |
+|---|---|---|---|---|
+| **`letter`** | Formal letters with your letterhead | PDF | `letter.qmd` | [PDF](docs/samples/letter.pdf) |
+| **`cv`** | Job applications | PDF and web page | `cv.yml` | [PDF](docs/samples/cv.pdf) |
+| **`slides`** | Talks and lectures | Web slides | `deck.qmd` | [Image](docs/images/slides.png) |
+| **`onepager`** | Explaining one idea in a page or two | PDF | `onepager.qmd` | [PDF](docs/samples/onepager.pdf) |
+| **`book`** | Long work with chapters and references | Web book and PDF | `index.qmd`, `ch1.qmd` | [PDF](docs/samples/book.pdf) |
 
 Create your document with `make all`. For a book, use `make review` for a fast draft and `make book` for the final version (it builds the web and print editions together).
 
