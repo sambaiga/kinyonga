@@ -1,0 +1,19 @@
+---
+title: "A second post"
+description: "A post with code, to show how code and results look."
+date: 2026-01-12
+categories: [notes, code]
+---
+
+Code blocks have a copy button and use the brand's code colours.
+
+```python
+def mean(values: list[float]) -> float:
+    return sum(values) / len(values)
+
+print(mean([1.0, 2.0, 3.0]))
+```
+
+A quotation looks like this:
+
+> A short quotation, set in the accent colour of the brand.

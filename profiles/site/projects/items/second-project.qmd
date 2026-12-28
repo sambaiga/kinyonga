@@ -1,0 +1,8 @@
+---
+title: "Second project"
+description: "One sentence on what it does and who it helps."
+date: 2025-09-01
+categories: [research]
+---
+
+Describe the project: the problem, your approach and the result.

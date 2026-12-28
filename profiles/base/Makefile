@@ -32,8 +32,9 @@ hooks:  ## Install the git hooks with prek
 all: $(DOCS)  ## Render every document
 
 DOC ?= $(firstword $(DOCS))
+PREVIEW ?= $(DOC).qmd
 preview:  ## Live preview: make preview DOC=letter
-	$(QUARTO) preview $(DOC).qmd
+	$(QUARTO) preview $(PREVIEW)
 
 clean:  ## Remove rendered output and caches
 	rm -rf rendered_output .quarto _freeze

@@ -1,0 +1,51 @@
+/*-- scss:defaults --*/
+@import "../tokens/tokens";
+@import "../shared/components";
+
+// Dark theme: the same structure on the night colours of the brand, in the same shared rules.
+
+$site-surface:     $kn-ink;
+$site-border:      $kn-night-blue-rule;
+$site-muted:       $kn-slate-pale;
+$site-accent:      $kn-sky-bright;
+$site-accent-soft: $kn-night-blue;
+$site-on-accent:   $kn-ink-deep;
+$site-focus:       $kn-sky-bright;
+$site-nav-bg:      $kn-ink;
+$site-nav-fg:      $kn-white;
+$site-pill:        $kn-night-blue;
+
+$primary:              $kn-sky-bright;
+$link-color:           $kn-sky-bright;
+$body-color:           $kn-rule;
+$body-bg:              $kn-ink-deep;
+$code-bg:              $kn-ink;
+$code-color:           $kn-rule;
+$navbar-bg:            $site-nav-bg;
+$navbar-fg:            $site-nav-fg;
+$navbar-hl:            $kn-sky-bright;
+
+$font-family-sans-serif: $kn-font-body, "Segoe UI", system-ui, sans-serif !default;
+$headings-font-family:   $kn-font-heading, "Segoe UI", system-ui, sans-serif !default;
+$headings-font-weight:   600;
+$headings-color:         $kn-tint-slate;
+$font-size-base:         1.0625rem;
+$line-height-base:       1.75;
+
+/*-- scss:rules --*/
+
+// Darkly paints its own grey page over $body-bg, so the brand's night colour is set on the page itself.
+body {
+  background-color: $kn-ink-deep;
+}
+
+// The brand mark is drawn in ink, so on the dark navbar it is shown white.
+.navbar-logo {
+  filter: brightness(0) invert(1);
+}
+
+.kn-pills a {
+  color: $kn-white;
+}
+
+@import "site-rules";

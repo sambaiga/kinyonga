@@ -3,6 +3,7 @@
 shared:
   kinyonga-slides: [_components.scss]
   kinyonga-book: [_components.scss]
+  kinyonga-site: [_components.scss]
 
 contrast:
   - {text: ink, background: white, minimum: 4.5}

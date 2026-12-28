@@ -163,6 +163,7 @@ Pick a type with `--profile`:
 | **`slides`** | Talks and lectures | Web slides | `deck.qmd` | [Web slides](https://sambaiga.github.io/kinyonga/slides/deck.html) |
 | **`onepager`** | Explaining one idea in a page or two | PDF | `onepager.qmd` | [PDF](docs/samples/onepager.pdf) |
 | **`book`** | Long work with chapters and references | Web book and PDF | `index.qmd`, `ch1.qmd` | [Web book](https://sambaiga.github.io/kinyonga/book/), [PDF](docs/samples/book.pdf) (review edition) |
+| **`site`** | A personal website with blog, projects, talks and publications | Website | `index.qmd`, `about.qmd`, `blog/` | See [Create a website](#create-a-website) |
 
 Create your document with `make all`. For a book, use `make review` for a fast draft and `make book` for the final version (it builds the web and print editions together).
 
@@ -226,9 +227,35 @@ The print edition needs two more tools:
 
 </details>
 
+## Create a website
+
+The `site` profile is a personal website with a home page, an about page, a blog, projects, talks and publications. It has a light navbar with your logo, search, a dark mode, filterable card listings, a feed, a sitemap and the tags that search engines and social networks read.
+
+```bash
+uvx --from git+https://github.com/sambaiga/kinyonga kinyonga new my-site --profile site --owner <your-github-user> --author "Your Name" --email you@example.org
+cd my-site
+uv sync
+make preview
+```
+
+`--owner` sets the web address (`https://<your-github-user>.github.io/my-site`) in the canonical links and the sitemap. Then:
+
+- Edit your name and links in `profile.yml`, and the home and about pages in `index.qmd` and `about.qmd`.
+- Add a post under `blog/posts/` and a project under `projects/items/`. Talks and publications are lists in `talks/talks.yml` and `publications/publications.yml`, grouped by year, with slides, video, abstract, PDF, DOI and code buttons and filters.
+- Run `make audit` to build the site and check titles, descriptions, image text, links and the sitemap.
+- Publish it with the steps below.
+
+For a personal site at the root of your address, name the project `<your-github-user>.github.io`. The generator then writes `https://<your-github-user>.github.io` as the site address, with no folder after it:
+
+```bash
+uvx --from git+https://github.com/sambaiga/kinyonga kinyonga new <your-github-user>.github.io --profile site --owner <your-github-user> --author "Your Name" --email you@example.org
+```
+
+On Windows without `make`, use `uv run quarto preview` and `uv run quarto render`. The generated project has its own `README.md` with the details.
+
 ## Publish on GitHub Pages
 
-The `book` and `slides` profiles come with a `pages.yaml` workflow that builds the web version and publishes it on GitHub Pages. You set it up once:
+The `book`, `slides` and `site` profiles come with a `pages.yaml` workflow that builds the web version and publishes it on GitHub Pages. You set it up once:
 
 1. Push your project to a new GitHub repository.
 2. Open **Settings > Pages** and choose **GitHub Actions** as the source.

@@ -252,6 +252,32 @@ def check_project(root: Path) -> list[str]:
     return problems
 
 
+def _run_site_command(command: str, project: Path) -> int:
+    """Clean or audit the rendered website of a project.
+
+    Args:
+        command: ``site-clean`` or ``site-audit``.
+        project: The project folder.
+
+    Returns:
+        The exit status: 0 on success, 1 when the audit finds errors.
+    """
+    from .siteaudit import audit_site, clean_site, site_settings
+
+    output, site_url = site_settings(project)
+    if command == "site-clean":
+        for path in clean_site(output):
+            sys.stdout.write(f"cleaned {path}\n")
+        return 0
+    errors, warnings = audit_site(output, site_url)
+    for message in warnings:
+        sys.stdout.write(f"warning {message}\n")
+    for message in errors:
+        sys.stderr.write(f"ERROR   {message}\n")
+    sys.stdout.write("site audit passed\n" if not errors else f"{len(errors)} error(s)\n")
+    return 1 if errors else 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run ``sync`` or ``check`` on a project; the entry point of the vendored ``tools/kn``.
 
@@ -262,7 +288,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         The exit status: 0 on success, 1 when ``check`` finds problems.
     """
     parser = argparse.ArgumentParser(prog="kn", description="Sync and check the brand of a document project.")
-    parser.add_argument("command", choices=("sync", "check", "timing"))
+    parser.add_argument("command", choices=("sync", "check", "timing", "site-clean", "site-audit"))
     parser.add_argument("deck", nargs="?", type=Path, help="the deck, for timing")
     parser.add_argument("--project", type=Path, default=Path.cwd(), help="the project folder")
     args = parser.parse_args(argv)
@@ -272,6 +298,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         slides = load_deck(args.deck)
         sys.stdout.write(f"{timing_table(slides)}\n\nPlanned total {format_clock(total_seconds(slides))}\n")
         return 0
+    if args.command in {"site-clean", "site-audit"}:
+        return _run_site_command(args.command, args.project)
     if args.command == "sync":
         for path in sync_project(args.project):
             sys.stdout.write(f"synced {path}\n")

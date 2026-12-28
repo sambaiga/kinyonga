@@ -1,0 +1,688 @@
+// The rules that the light and the dark theme share. Each theme sets these variables in its defaults:
+//   $site-surface (cards, footer), $site-border, $site-muted (secondary text), $site-accent (links, marks),
+//   $site-accent-soft (tinted blocks, chips), $site-on-accent (text on the accent), $site-focus (focus ring),
+//   $site-nav-bg and $site-nav-fg (the navbar), $site-pill (the active page in the navbar, the link buttons).
+// Colours are only ever the tokens or these variables, never a literal.
+
+// ── Page ─────────────────────────────────────────────────────────────────────
+
+body {
+  hyphens: manual;
+}
+
+main.content {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+main h2 {
+  border-bottom: 1px solid $site-border;
+  margin-top: 2.5rem;
+  padding-bottom: 0.3em;
+}
+
+a {
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+// The site belongs to one person, so the author of the title block would repeat on every page: the first entry of
+// the block (always the author, because profile.yml sets one) is hidden, and the home page has no title block at all.
+.quarto-title-meta > div:first-child,
+#title-block-header > p.author {
+  display: none;
+}
+
+.kn-home #title-block-header,
+.kn-home .quarto-title-block {
+  display: none;
+}
+
+// ── Keyboard and motion (Quarto adds the skip link itself) ───────────────────
+
+:focus-visible {
+  outline: 3px solid $site-focus;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+// ── Navbar and footer ────────────────────────────────────────────────────────
+
+.navbar {
+  border-bottom: 1px solid $site-border;
+
+  .navbar-brand {
+    font-family: $kn-font-heading, "Segoe UI", system-ui, sans-serif;
+    font-weight: 600;
+  }
+
+  .navbar-logo {
+    height: 2rem;
+  }
+
+  .navbar-nav .nav-link {
+    border-radius: 8px;
+    font-weight: 500;
+    margin: 0 0.1rem;
+    padding: 0.45rem 0.8rem;
+
+    &.active {
+      background: $site-pill;
+      color: $site-accent;
+    }
+
+    &:hover {
+      color: $site-accent;
+    }
+  }
+
+  .navbar-nav .bi {
+    font-size: 1.15rem;
+  }
+}
+
+.nav-footer {
+  background: $site-surface;
+  border-top: 1px solid $site-border;
+  color: $site-muted;
+  font-size: 0.9rem;
+  padding: 1.5rem 1rem;
+
+  a {
+    color: $site-accent;
+  }
+
+  .nav-footer-center {
+    line-height: 1.9;
+    text-align: center;
+  }
+}
+
+// ── Home page ────────────────────────────────────────────────────────────────
+
+.kn-hero {
+  margin: 2.5rem 0 2rem;
+
+  .kn-role {
+    color: $site-muted;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    border: 0;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    margin: 0 0 0.75rem;
+  }
+
+  .kn-accent {
+    color: $site-accent;
+    display: block;
+  }
+}
+
+.kn-intro {
+  align-items: stretch;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 3fr 2fr;
+  margin: 2rem 0 3rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+
+  .kn-lede {
+    color: $site-muted;
+    font-size: 1.2rem;
+    line-height: 1.65;
+  }
+}
+
+.kn-stats {
+  align-items: center;
+  background: $site-surface;
+  border: 1px solid $site-border;
+  border-radius: 12px;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 1.25rem;
+
+  .kn-stat {
+    .v {
+      color: $site-accent;
+      font-family: $kn-font-heading, "Segoe UI", system-ui, sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .l {
+      color: $site-muted;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin: 0.25rem 0 0;
+      text-transform: uppercase;
+    }
+  }
+}
+
+// A featured item: the latest talk, the post to start with, the project to look at.
+.kn-feature {
+  background: $site-accent-soft;
+  border-radius: 14px;
+  margin: 1.5rem 0;
+  padding: 2rem 2.25rem;
+
+  .kn-eyebrow {
+    color: $site-accent;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    border: 0;
+    margin: 0 0 0.6rem;
+    padding: 0;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    max-width: 44rem;
+  }
+}
+
+.kn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+
+  a {
+    border: 2px solid $site-accent;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.5rem 1.1rem;
+    text-decoration: none;
+
+    &.kn-primary {
+      background: $site-accent;
+      color: $site-on-accent;
+    }
+
+    &:hover {
+      background: $site-accent-soft;
+      color: $site-accent;
+    }
+
+    &.kn-primary:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
+// ── About: the profile column ────────────────────────────────────────────────
+
+.kn-profile {
+  text-align: center;
+
+  .kn-avatar {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    height: auto !important;
+    max-width: 11rem;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  h2 {
+    border: 0;
+    margin: 1rem 0 0.25rem;
+    padding: 0;
+  }
+
+  .kn-role {
+    color: $site-muted;
+    margin: 0;
+  }
+}
+
+.kn-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1.25rem;
+
+  a {
+    background: $site-pill;
+    border-radius: 8px;
+    color: $kn-ink;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.4rem 0.8rem;
+    text-decoration: none;
+
+    &:hover {
+      color: $site-accent;
+    }
+  }
+}
+
+// ── Cards and listings ───────────────────────────────────────────────────────
+
+.quarto-grid-item.card,
+div.quarto-post {
+  background: $site-surface;
+  border: 1px solid $site-border;
+  border-radius: 12px;
+}
+
+.quarto-grid-item.card {
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    box-shadow: 0 6px 18px rgba($kn-ink-deep, 0.18);
+    transform: translateY(-2px);
+  }
+
+  // Quarto puts the picture of a card in a paragraph, with a height of its own on the image.
+  .card-img-top {
+    background: $site-accent-soft;
+    margin: 0;
+
+    img {
+      height: 11rem !important;
+      object-fit: cover;
+      width: 100%;
+
+      &[src$=".svg"] {
+        object-fit: contain;
+        padding: 1.5rem;
+      }
+    }
+  }
+
+  .listing-title {
+    font-size: 1.1rem;
+    margin-top: 0;
+  }
+
+  .card-body {
+    padding: 1rem 1.15rem 1.15rem;
+  }
+}
+
+div.quarto-post {
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+
+  .metadata {
+    flex-basis: 16%;
+    white-space: nowrap;
+  }
+
+  .body {
+    flex-basis: 70%;
+  }
+
+  .listing-title {
+    border: 0;
+    margin-top: 0;
+  }
+}
+
+// A category is a chip: on a card, and in the list that filters a listing.
+.listing-category,
+.quarto-listing-category .category {
+  background: $site-accent-soft;
+  border: 1px solid $site-border;
+  border-radius: 999px;
+  color: $site-accent;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.15rem 0.75rem;
+}
+
+.quarto-listing-category {
+  .category {
+    cursor: pointer;
+    display: inline-block;
+    margin: 0 0.35rem 0.5rem 0;
+
+    &:hover,
+    &.active {
+      background: $site-accent;
+      color: $site-on-accent;
+    }
+  }
+}
+
+.listing-date,
+.listing-reading-time {
+  color: $site-muted;
+  font-size: 0.85rem;
+}
+
+.quarto-listing-filter .listing-no-matching {
+  color: $site-muted;
+}
+
+.quarto-listing-table {
+  th {
+    border-bottom: 2px solid $site-accent;
+    color: $site-muted;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  td {
+    border-color: $site-border;
+    vertical-align: top;
+  }
+}
+
+// ── Posts, code and quotes ───────────────────────────────────────────────────
+
+blockquote {
+  background: $site-accent-soft;
+  border-left: 4px solid $site-accent;
+  border-radius: 0 8px 8px 0;
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.25rem;
+
+  p {
+    margin-bottom: 0;
+  }
+}
+
+pre.sourceCode {
+  border-left: 3px solid $site-accent;
+  border-radius: 0 8px 8px 0;
+}
+
+figure figcaption,
+.figure-caption {
+  color: $site-muted;
+  font-size: 0.9rem;
+}
+
+// ── Page not found ───────────────────────────────────────────────────────────
+
+.kn-notfound {
+  margin: 4rem 0;
+  text-align: center;
+
+  .kn-lede {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .kn-code {
+    color: $site-accent;
+    font-family: $kn-font-heading, "Segoe UI", system-ui, sans-serif;
+    font-size: clamp(4rem, 12vw, 7rem);
+    font-weight: 700;
+    line-height: 1;
+  }
+}
+
+// ── Talks and publications: a list grouped by year ───────────────────────────
+
+.kn-list {
+  .kn-controls {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0.5rem 0 0.5rem;
+  }
+
+  .kn-chips {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    a {
+      background: $site-accent-soft;
+      border: 1px solid $site-border;
+      border-radius: 999px;
+      color: $site-accent;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.2rem 0.8rem;
+      text-decoration: none;
+
+      .bi {
+        margin-right: 0.35rem;
+      }
+
+      span {
+        color: $site-muted;
+        font-weight: 500;
+      }
+
+      &:hover,
+      &.active {
+        background: $site-accent;
+        color: $site-on-accent;
+
+        span {
+          color: inherit;
+        }
+      }
+    }
+  }
+
+  .kn-select,
+  .kn-search {
+    background: $site-surface;
+    border: 1px solid $site-border;
+    border-radius: 8px;
+    color: inherit;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.7rem;
+  }
+
+  .kn-search {
+    min-width: 12rem;
+  }
+
+  .kn-status,
+  .kn-empty {
+    color: $site-muted;
+    font-size: 0.85rem;
+    margin: 0 0 0.5rem;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .kn-year {
+    margin-top: 1.5rem;
+
+    > h2 {
+      border-bottom: 1px solid $site-border;
+      font-size: 1.4rem;
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.3rem;
+
+      span {
+        color: $site-muted;
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-left: 0.4rem;
+      }
+    }
+  }
+
+  .kn-row {
+    background: $site-surface;
+    border: 1px solid $site-border;
+    border-radius: 12px;
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+    padding: 1rem 1.1rem;
+
+    .kn-thumb {
+      border-radius: 8px;
+      flex: 0 0 10rem;
+      height: 7.5rem;
+      object-fit: cover;
+      width: 10rem;
+    }
+
+    .kn-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      line-height: 1.35;
+      margin: 0.25rem 0 0.4rem;
+    }
+  }
+
+  .kn-top {
+    align-items: baseline;
+    color: $site-muted;
+    display: flex;
+    font-size: 0.8rem;
+    font-weight: 600;
+    justify-content: space-between;
+    letter-spacing: 0.04em;
+    margin: 0;
+    text-transform: uppercase;
+
+    .kn-kind .bi {
+      margin-right: 0.35rem;
+    }
+
+    .kn-kind span::before {
+      content: "·";
+      margin: 0 0.4rem;
+    }
+  }
+
+  .kn-meta,
+  .kn-authors {
+    color: $site-muted;
+    font-size: 0.9rem;
+    margin: 0 0 0.4rem;
+
+    span {
+      display: inline-block;
+      margin-right: 1rem;
+    }
+
+    .bi {
+      margin-right: 0.35rem;
+    }
+  }
+
+  .kn-authors strong {
+    color: inherit;
+  }
+
+  .kn-abstract {
+    font-size: 0.9rem;
+    margin: 0.2rem 0 0.5rem;
+
+    summary {
+      color: $site-accent;
+      cursor: pointer;
+      font-weight: 600;
+    }
+  }
+
+  .kn-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .kn-button {
+    background: $site-pill;
+    border-radius: 8px;
+    color: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.3rem 0.75rem;
+    text-decoration: none;
+
+    .bi {
+      margin-right: 0.35rem;
+    }
+
+    span {
+      color: $site-muted;
+
+      &::before {
+        content: "·";
+        margin: 0 0.35rem;
+      }
+    }
+
+    &:hover {
+      color: $site-accent;
+    }
+
+    &--main {
+      background: $site-accent;
+      color: $site-on-accent;
+
+      span {
+        color: inherit;
+        opacity: 0.8;
+      }
+
+      &:hover {
+        color: $site-on-accent;
+        opacity: 0.9;
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    .kn-row {
+      flex-direction: column;
+
+      .kn-thumb {
+        flex-basis: auto;
+        height: auto;
+        width: 100%;
+      }
+    }
+  }
+}

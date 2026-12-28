@@ -1,0 +1,36 @@
+/*-- scss:defaults --*/
+@import "../tokens/tokens";
+@import "../shared/components";
+
+// Light theme. The colours are the brand tokens; the rules are shared with the dark theme in _site-rules.scss.
+
+$site-surface:     $kn-panel;
+$site-border:      $kn-rule;
+$site-muted:       $kn-slate-dark;
+$site-accent:      $kn-blue;
+$site-accent-soft: $kn-blue-soft;
+$site-on-accent:   $kn-white;
+$site-focus:       $kn-blue;
+$site-nav-bg:      $kn-panel;
+$site-nav-fg:      $kn-ink;
+$site-pill:        $kn-tint-gray;
+
+$primary:              $kn-ink;
+$link-color:           $kn-blue;
+$body-color:           $kn-foreground-deep;
+$body-bg:              $kn-white;
+$code-bg:              $kn-panel;
+$code-color:           $kn-ink-deep;
+$navbar-bg:            $site-nav-bg;
+$navbar-fg:            $site-nav-fg;
+$navbar-hl:            $kn-blue;
+
+$font-family-sans-serif: $kn-font-body, "Segoe UI", system-ui, sans-serif !default;
+$headings-font-family:   $kn-font-heading, "Segoe UI", system-ui, sans-serif !default;
+$headings-font-weight:   600;
+$headings-color:         $kn-ink;
+$font-size-base:         1.0625rem;
+$line-height-base:       1.75;
+
+/*-- scss:rules --*/
+@import "site-rules";

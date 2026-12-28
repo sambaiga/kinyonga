@@ -1,0 +1,74 @@
+```{=html}
+<%
+  const TYPES = {
+    conference: { label: "Conference", icon: "people" },
+    invited: { label: "Invited", icon: "mic" },
+    teaching: { label: "Teaching", icon: "mortarboard" },
+    poster: { label: "Poster", icon: "file-earmark-richtext" }
+  };
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const when = (t) => (t.month ? MONTHS[t.month - 1] + " " : "") + t.year;
+  const sorted = items.slice().sort((a, b) => b.year * 100 + (b.month || 0) - (a.year * 100 + (a.month || 0)));
+  const years = [...new Set(sorted.map((t) => t.year))];
+  const typeCounts = {};
+  const topicCounts = {};
+  items.forEach((t) => {
+    typeCounts[t.type] = (typeCounts[t.type] || 0) + 1;
+    if (t.topic) topicCounts[t.topic] = (topicCounts[t.topic] || 0) + 1;
+  });
+  const topics = Object.keys(topicCounts).sort();
+%>
+<div class="kn-list">
+<div class="kn-controls">
+  <nav class="kn-chips" aria-label="Type of talk">
+    <a href="#" data-chip="all" class="active" aria-pressed="true">All <span><%= items.length %></span></a>
+<% Object.keys(TYPES).filter((k) => typeCounts[k]).forEach((k) => { %>
+    <a href="#" data-chip="<%= k %>" aria-pressed="false"><i class="bi bi-<%= TYPES[k].icon %>" aria-hidden="true"></i><%= TYPES[k].label %> <span><%= typeCounts[k] %></span></a>
+<% }) %>
+  </nav>
+<% if (topics.length) { %>
+  <select class="kn-select" data-topic-select aria-label="Topic">
+    <option value="all">All topics</option>
+<% topics.forEach((topic) => { %>
+    <option value="<%= topic %>"><%= topic %> (<%= topicCounts[topic] %>)</option>
+<% }) %>
+  </select>
+<% } %>
+  <input type="search" class="kn-search" data-search placeholder="Search talks" aria-label="Search talks">
+</div>
+<p class="kn-status" aria-live="polite" data-status></p>
+<p class="kn-empty" data-empty hidden>No talk matches the current filters.</p>
+
+<div data-list>
+<% years.forEach((year) => { %>
+<section class="kn-year" data-group aria-label="<%= year %>">
+  <h2 class="no-anchor"><%= year %> <span data-count><%= sorted.filter((t) => t.year === year).length %></span></h2>
+<% sorted.filter((t) => t.year === year).forEach((t) => { %>
+  <article class="kn-row" data-item data-type="<%= t.type || '' %>" data-topic="<%= t.topic || '' %>">
+<% if (t.thumb) { %>    <img class="kn-thumb" src="<%= t.thumb %>" alt="" width="160" height="120" loading="lazy" decoding="async">
+<% } %>    <div class="kn-body">
+      <p class="kn-top">
+        <span class="kn-kind"><% if (TYPES[t.type]) { %><i class="bi bi-<%= TYPES[t.type].icon %>" aria-hidden="true"></i><%= TYPES[t.type].label %><% } %><% if (t.topic) { %><span><%= t.topic %></span><% } %></span>
+        <time><%= when(t) %></time>
+      </p>
+      <h3 class="no-anchor"><%= t.title %></h3>
+      <p class="kn-meta">
+        <span><i class="bi bi-building" aria-hidden="true"></i><%= t.venue %></span>
+<% if (t.place) { %>        <span><i class="bi bi-geo-alt" aria-hidden="true"></i><%= t.place %></span>
+<% } %><% if (t.coauthors) { %>        <span><i class="bi bi-people" aria-hidden="true"></i><%= t.coauthors %></span>
+<% } %>      </p>
+<% if (t.slides || t.video || t.link) { %>
+      <p class="kn-buttons">
+<% if (t.slides) { %>        <a class="kn-button kn-button--main" href="<%= t.slides %>"><i class="bi bi-easel2" aria-hidden="true"></i>Slides<% if (t.pages) { %> <span><%= t.pages %></span><% } %></a>
+<% } %><% if (t.video) { %>        <a class="kn-button" href="<%= t.video %>"><i class="bi bi-play-circle" aria-hidden="true"></i>Video</a>
+<% } %><% if (t.link) { %>        <a class="kn-button" href="<%= t.link %>"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Event</a>
+<% } %>      </p>
+<% } %>
+    </div>
+  </article>
+<% }) %>
+</section>
+<% }) %>
+</div>
+</div>
+```

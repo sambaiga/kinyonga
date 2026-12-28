@@ -1,0 +1,26 @@
+---
+title: "Welcome to the blog"
+description: "What this blog is for, and how a post is written."
+date: 2026-01-05
+categories: [news]
+---
+
+This is the first post. A post is a folder under `blog/posts` with an `index.qmd`, so its images and data stay
+beside it.
+
+## Writing a post
+
+Give each post a title, a one-sentence description, a date and one or two categories. The description appears in the
+listing, in search results and in the preview when the post is shared.
+
+## Figures and alt text
+
+Every figure needs a short description for readers who cannot see it:
+
+```markdown
+![A line chart of daily demand over a week](chart.png){fig-alt="Daily demand rises on weekdays and falls at the weekend."}
+```
+
+## Drafts
+
+Add `draft: true` to a post's header to keep it out of the published site while you work on it.

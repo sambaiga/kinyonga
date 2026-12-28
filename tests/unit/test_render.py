@@ -257,3 +257,29 @@ def test_the_book_html_has_every_chapter_and_no_iframe(book_project: Path):
     for page in ("index", "ch1", "ch2", "references"):
         assert (out / f"{page}.html").is_file()
     assert "<iframe" not in (out / "ch1.html").read_text(encoding="utf-8")
+
+
+@pytest.mark.skipif(shutil.which("uv") is None, reason="needs uv")
+def test_a_generated_site_renders_with_the_search_engine_and_accessibility_basics(tmp_path: Path):
+    created = new_project(Project("my-site", "site", owner="ada"), tmp_path / "my-site", git=False)
+    subprocess.run(["uv", "sync"], cwd=created, check=True, capture_output=True)
+    subprocess.run(["make", "all"], cwd=created, check=True, capture_output=True)
+    site = created / "rendered_output"
+    home = (site / "index.html").read_text(encoding="utf-8")
+    assert "<html" in home and 'lang="en"' in home
+    assert 'rel="canonical" href="https://ada.github.io/my-site/"' in home
+    assert 'property="og:image"' in home and 'name="twitter:card"' in home and 'property="og:description"' in home
+    assert home.count("<h1") == 1  # one top-level heading for each page
+    assert "quarto-skip-link" in home  # keyboard users can skip the navigation
+    assert 'rel="icon"' in home
+    assert "https://ada.github.io/my-site/blog/posts/welcome/index.html" in (site / "sitemap.xml").read_text(
+        encoding="utf-8"
+    )
+    assert (site / "robots.txt").is_file() and (site / "llms.txt").is_file() and (site / "search.json").is_file()
+    assert (site / "blog" / "index.xml").is_file()  # the feed of the blog
+    assert "Page not found" in (site / "404.html").read_text(encoding="utf-8")
+    for page in site.rglob("*.html"):
+        if "site_libs" in page.parts:
+            continue
+        images = re.findall(r"<img\b[^>]*>", page.read_text(encoding="utf-8"))
+        assert all("alt=" in image for image in images), f"{page.name} has an image without alt text"

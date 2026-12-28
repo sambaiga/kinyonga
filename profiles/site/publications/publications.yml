@@ -1,0 +1,30 @@
+# One entry for each publication, in any order (the page sorts by year and month).
+# title, authors, year, type (journal, conference or report) and venue are needed. authors may mark your own name in bold
+# with **double asterisks**. month, topic, status (anything but Published shows a label), abstract, pdf, doi (the part after doi.org/),
+# code and link are optional.
+- title: "A paper title"
+  authors: "**Sample Author**, B. Coauthor"
+  year: 2026
+  month: 2
+  type: journal
+  topic: Forecasting
+  venue: "Journal name, Vol. 1, No. 2, pp. 1-10"
+  abstract: "Two or three sentences that say what the paper does, how it does it and what it finds."
+  pdf: https://example.org/paper.pdf
+  doi: "10.0000/example"
+  code: https://github.com/sample-owner/sample-project
+- title: "A conference paper"
+  authors: "**Sample Author**"
+  year: 2025
+  month: 5
+  type: conference
+  topic: Energy
+  venue: "Name of the conference, City"
+  doi: "10.0000/example-2"
+- title: "A paper under review"
+  authors: "**Sample Author**, B. Coauthor"
+  year: 2025
+  type: journal
+  topic: Forecasting
+  status: "Under review"
+  venue: "Journal name"

@@ -1,0 +1,8 @@
+---
+title: "First project"
+description: "One sentence on what it does and who it helps."
+date: 2026-01-10
+categories: [software]
+---
+
+Describe the project: the problem, your approach and the result. Link to the source code and to any paper or demo.

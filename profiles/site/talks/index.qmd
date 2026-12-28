@@ -1,0 +1,22 @@
+---
+title: "Talks"
+description: "Talks, workshops and posters, with slides and videos."
+page-layout: full
+toc: false
+listing:
+  id: talks-listing
+  contents: talks.yml
+  type: custom
+  template: ../templates/talks.ejs
+  sort: false
+  page-size: 1000
+  fields: [title, year, month, type, topic, venue, place, coauthors, pages, slides, video, link, thumb]
+format:
+  kinyonga-site-html:
+    include-after-body:
+      - text: |
+          <script src="../templates/listing.js" defer></script>
+---
+
+::: {#talks-listing}
+:::
