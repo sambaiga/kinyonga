@@ -229,7 +229,7 @@ The print edition needs two more tools:
 
 ## Create a website
 
-The `site` profile is a personal website with a home page that shows your latest news, an about page, a blog, projects, software, talks and publications. It has a light navbar with your logo, search, a dark mode, filterable card listings, a feed, a sitemap and the tags that search engines and social networks read.
+The `site` profile is a personal website with a home page with a highlights carousel and your latest news, an about page, a blog, projects, software, talks and publications. It has a light navbar with your logo, search, a dark mode, filterable card listings, a feed, a sitemap and the tags that search engines and social networks read.
 
 ```bash
 uvx --from git+https://github.com/sambaiga/kinyonga kinyonga new my-site --profile site --owner <your-github-user> --author "Your Name" --email you@example.org
@@ -241,7 +241,7 @@ make preview
 `--owner` sets the web address (`https://<your-github-user>.github.io/my-site`) in the canonical links and the sitemap. Then:
 
 - Edit your name and links in `profile.yml`, and the home and about pages in `index.qmd` and `about.qmd`.
-- Add a post under `blog/posts/` and a project under `projects/items/`. News and software are lists in `news.yml` and `software/software.yml`. Talks and publications are lists in `talks/talks.yml` and `publications/publications.yml`, grouped by year, with slides, video, abstract, PDF, DOI and code buttons and filters.
+- Add a post under `blog/posts/` and a project under `projects/items/`. Highlights, news and software are lists in `highlights.yml`, `news.yml` and `software/software.yml`. Talks and publications are lists in `talks/talks.yml` and `publications/publications.yml`, grouped by year, with slides, video, abstract, PDF, DOI and code buttons and filters.
 - Run `make audit` to build the site and check titles, descriptions, image text, links and the sitemap.
 - Publish it with the steps below.
 

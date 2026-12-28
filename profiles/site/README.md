@@ -7,7 +7,7 @@ A personal website with a home page, an about page, a blog, projects, talks and 
 1. Put your name, email and links under `identity` in `profile.yml`.
 2. Set `site-url` and `repo-url` in `_quarto.yml` (a new project already has them) and the links in the navbar.
 3. Replace `assets/avatar.svg` with your photo and `images/social.png` (1200 by 630) with your own share card.
-4. Rewrite `index.qmd` and `about.qmd`. Delete the featured block on the home page if you have nothing to feature.
+4. Rewrite `index.qmd` and `about.qmd`. Edit the slides of the home page in `highlights.yml` and delete the file's entries if you have nothing to highlight.
 
 ## Add content
 
@@ -15,6 +15,7 @@ A personal website with a home page, an about page, a blog, projects, talks and 
 |---|---|
 | A blog post | Create `blog/posts/<name>/index.qmd` with `title`, `date`, `description` and `categories` |
 | A project | Create `projects/items/<name>.qmd` in the same way |
+| A highlight on the home page | Add a slide to `highlights.yml` (tag, title, description, link and an optional background image) |
 | A piece of news | Add an entry to `news.yml` (date, title, a short category and a link); the home page shows the five newest |
 | A piece of software | Add an entry to `software/software.yml` (title, area, description, status, and optional PyPI, GitHub, docs and site links) |
 | A talk | Add an entry to `talks/talks.yml` (year, venue, type, topic, and optional slides, video and event links) |

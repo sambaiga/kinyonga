@@ -124,7 +124,15 @@ def test_a_new_site_project_has_its_pages_the_site_extension_and_the_owner_in_th
     ):
         assert (created / page).is_file()
     assert (created / "publications" / "publications.yml").is_file()
-    for template in ("talks.ejs", "publications.ejs", "software.ejs", "news.ejs", "listing.js"):
+    for template in (
+        "talks.ejs",
+        "publications.ejs",
+        "software.ejs",
+        "news.ejs",
+        "highlights.ejs",
+        "carousel.js",
+        "listing.js",
+    ):
         assert (created / "templates" / template).is_file()
     assert (created / "_extensions" / "kinyonga-site" / "scss" / "_site-rules.scss").is_file()
     assert (created / "_extensions" / "kinyonga-site" / "shared" / "_components.scss").is_file()

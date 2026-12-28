@@ -763,3 +763,166 @@ figure figcaption,
     }
   }
 }
+
+// ── Highlights carousel on the home page ─────────────────────────────────────
+
+.kn-carousel {
+  border: 1px solid rgba($kn-white, 0.12);
+  border-radius: 14px;
+  margin: 1.5rem 0;
+  overflow: hidden;
+  position: relative;
+
+  .kn-track {
+    display: block;
+  }
+
+  .kn-slide {
+    background-position: center;
+    background-size: cover;
+    color: $kn-white;
+    margin-bottom: 1rem;
+    min-height: 15rem;
+    position: relative;
+
+    &::before {
+      background: linear-gradient(90deg, rgba($kn-ink-deep, 0.78), rgba($kn-ink-deep, 0.25));
+      content: "";
+      inset: 0;
+      position: absolute;
+    }
+
+    &-0 { background-color: $kn-blue-deep; }
+    &-1 { background-color: $kn-navy; }
+    &-2 { background-color: $kn-night-blue; }
+    &-3 { background-color: $kn-ink; }
+  }
+
+  .kn-slide-body {
+    padding: 2.25rem 4.5rem 3.25rem;
+    position: relative;
+
+    h3 {
+      border: 0;
+      color: $kn-white;
+      font-size: 1.7rem;
+      margin: 0.6rem 0;
+      max-width: 40rem;
+      padding: 0;
+    }
+
+    p {
+      color: $kn-white;
+      max-width: 40rem;
+      opacity: 0.92;
+    }
+  }
+
+  .kn-slide-tag {
+    background: $kn-white;
+    border-radius: 999px;
+    color: $kn-ink;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.15rem 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .kn-slide-link {
+    background: $kn-white;
+    border-radius: 8px;
+    color: $kn-ink;
+    display: inline-block;
+    font-weight: 600;
+    padding: 0.45rem 1rem;
+    text-decoration: none;
+
+    .bi {
+      margin-left: 0.4rem;
+    }
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  // The script turns the stack of slides into a track that slides sideways.
+  &.is-ready {
+    .kn-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    .kn-slide {
+      flex: 0 0 100%;
+      margin: 0;
+    }
+  }
+
+  .kn-nav,
+  .kn-play,
+  .kn-dots button {
+    background: rgba($kn-ink-deep, 0.55);
+    border: 0;
+    color: $kn-white;
+    cursor: pointer;
+  }
+
+  .kn-nav {
+    border-radius: 50%;
+    height: 2.5rem;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.5rem;
+
+    &.kn-prev { left: 0.75rem; }
+    &.kn-next { right: 0.75rem; }
+  }
+
+  .kn-play {
+    border-radius: 50%;
+    bottom: 0.75rem;
+    height: 1.75rem;
+    position: absolute;
+    right: 0.75rem;
+    width: 1.75rem;
+  }
+
+  .kn-dots {
+    bottom: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+
+    button {
+      border-radius: 50%;
+      height: 0.7rem;
+      opacity: 0.6;
+      padding: 0;
+      width: 0.7rem;
+
+      &.active {
+        background: $kn-white;
+        opacity: 1;
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    .kn-slide-body {
+      padding: 1.5rem 1.25rem 3.25rem;
+    }
+
+    .kn-nav {
+      display: none;
+    }
+  }
+}
