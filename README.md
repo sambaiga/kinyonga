@@ -243,7 +243,13 @@ make preview
 - Edit your name and links in `profile.yml`, and the home and about pages in `index.qmd` and `about.qmd`.
 - Add a post under `blog/posts/`, a project under `projects/items/`, and talks and publications in `talks/talks.yml` and `publications/publications.yml`.
 - Run `make audit` to build the site and check titles, descriptions, image text, links and the sitemap.
-- Publish it with the steps below. Name the repository `<your-github-user>.github.io` to serve it at the root of your address.
+- Publish it with the steps below.
+
+For a personal site at the root of your address, name the project `<your-github-user>.github.io`. The generator then writes `https://<your-github-user>.github.io` as the site address, with no folder after it:
+
+```bash
+uvx --from git+https://github.com/sambaiga/kinyonga kinyonga new <your-github-user>.github.io --profile site --owner <your-github-user> --author "Your Name" --email you@example.org
+```
 
 On Windows without `make`, use `uv run quarto preview` and `uv run quarto render`. The generated project has its own `README.md` with the details.
 

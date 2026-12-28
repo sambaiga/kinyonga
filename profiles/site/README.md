@@ -33,6 +33,6 @@ On Windows without `make`, use `uv run quarto preview` and `uv run quarto render
 
 ## Publish on GitHub Pages
 
-1. Push the project to GitHub. Name the repository `<your-user>.github.io` for a site at the root of your address.
+1. Push the project to GitHub. Name the repository `<your-user>.github.io` for a site at the root of your address. Create the project under that name as well, so that `site-url` has no folder after it.
 2. Open **Settings > Pages** and choose **GitHub Actions** as the source.
 3. Push to `main`. The workflow builds the site, audits it and publishes it. A pull request builds and audits without publishing.

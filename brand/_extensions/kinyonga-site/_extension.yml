@@ -33,6 +33,9 @@ contributes:
       link-external-newwindow: false
       toc: true
       toc-depth: 3
+      reading-time: true
+      footnotes-hover: true
+      fig-cap-location: bottom
       format-resources:
         - fonts/Jost-Regular.ttf
         - fonts/Jost-SemiBold.ttf

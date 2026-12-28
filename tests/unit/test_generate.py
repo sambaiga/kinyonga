@@ -126,3 +126,11 @@ def test_a_new_site_project_has_its_pages_the_site_extension_and_the_owner_in_th
     assert "uv run quarto render" in (created / ".github" / "workflows" / "pages.yaml").read_text(encoding="utf-8")
     assert not (created / "icons").exists()
     assert check_project(created) == []
+
+
+def test_a_personal_site_repository_is_published_at_the_root_of_the_address(tmp_path: Path):
+    project = Project("ada.github.io", "site", owner="ada", author="Ada Example", email="ada@example.org")
+    created = new_project(project, tmp_path / "ada.github.io", git=False)
+    assert 'site-url: "https://ada.github.io"' in (created / "_quarto.yml").read_text(encoding="utf-8")
+    assert "https://ada.github.io/sitemap.xml" in (created / "robots.txt").read_text(encoding="utf-8")
+    assert 'name = "ada.github.io"' in (created / "pyproject.toml").read_text(encoding="utf-8")

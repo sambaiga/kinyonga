@@ -32,7 +32,8 @@ website:
   favicon: assets/favicon.svg
   image: images/social.png
   image-alt: "Sample Author"
-  open-graph: true
+  open-graph:
+    locale: en_GB
   twitter-card:
     card-style: summary_large_image
   llms-txt: true

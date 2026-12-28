@@ -248,10 +248,12 @@ a {
   text-align: center;
 
   .kn-avatar {
+    aspect-ratio: 1;
     border-radius: 50%;
-    height: 11rem;
+    height: auto !important;
+    max-width: 11rem;
     object-fit: cover;
-    width: 11rem;
+    width: 100%;
   }
 
   h2 {
@@ -435,6 +437,12 @@ figure figcaption,
 .kn-notfound {
   margin: 4rem 0;
   text-align: center;
+
+  .kn-lede {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+  }
 
   .kn-code {
     color: $site-accent;

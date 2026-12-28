@@ -17,7 +17,8 @@ from .sync import sync_project
 PROFILES = ("letter", "cv", "slides", "book", "onepager", "site")
 # Folders of the kit that only some profiles need, copied to the project root.
 PROFILE_FOLDERS = {"cv": ("icons",), "slides": ("shared",), "book": ("shared",), "site": ("shared",)}
-NAME_PATTERN = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
+# The ".github.io" ending is allowed because GitHub names the repository of a personal site <user>.github.io.
+NAME_PATTERN = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*(\.github\.io)?$")
 SAMPLE_NAME = "sample-project"
 SAMPLE_OWNER = "sample-owner"
 SAMPLE_DESCRIPTION = "Sample description"
@@ -104,6 +105,19 @@ def _copy(source: Path, destination: Path) -> None:
             path.rename(path.with_name(RENAMED[path.name]))
 
 
+def _address(project: Project) -> str:
+    """The address a project is published at on GitHub Pages.
+
+    Args:
+        project: The facts of the project.
+
+    Returns:
+        The root address for a repository named ``<owner>.github.io``, otherwise the address with the repository.
+    """
+    root = f"https://{project.owner}.github.io"
+    return root if project.name == f"{project.owner}.github.io" else f"{root}/{project.name}"
+
+
 def _replace_names(folder: Path, project: Project) -> None:
     """Replace the sample names in every text file of a project.
 
@@ -112,6 +126,8 @@ def _replace_names(folder: Path, project: Project) -> None:
         project: The facts to write in.
     """
     swaps = {
+        # A repository named <owner>.github.io is served at the root of the address, with no folder after it.
+        f"https://{SAMPLE_OWNER}.github.io/{SAMPLE_NAME}": _address(project),
         SAMPLE_NAME: project.name,
         SAMPLE_OWNER: project.owner,
         SAMPLE_DESCRIPTION: project.description,

@@ -10,7 +10,7 @@ title-block-banner: false
 ::: {.kn-notfound}
 <p class="kn-code" aria-hidden="true">404</p>
 
-## This page does not exist
+<p class="kn-lede">This page does not exist.</p>
 
 It may have moved, or the address may be mistyped. [Go to the home page](index.qmd) or [read the blog](blog/index.qmd).
 :::
