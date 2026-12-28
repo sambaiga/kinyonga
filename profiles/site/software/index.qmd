@@ -19,5 +19,11 @@ format:
           <script src="../templates/listing.js" defer></script>
 ---
 
+::: {.kn-software-intro}
+<p class="kn-eyebrow">How they fit</p>
+
+Say in two sentences how your projects work together: which one prepares the data, which one models it and which one checks the result. Delete this block if the projects stand alone.
+:::
+
 ::: {#software-listing}
 :::

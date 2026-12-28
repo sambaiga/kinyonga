@@ -745,32 +745,36 @@ figure figcaption,
   }
 }
 
-// The software page: groups, each with cards that carry a logo, an install command, a status and links.
+// The software page: a timeline. Each group has its label on the left and, beside a line, the cards of its projects.
 .kn-software {
   .kn-group {
+    display: grid;
+    gap: $site-space-3 $site-space-5;
+    grid-template-columns: 11rem minmax(0, 1fr);
     margin-top: $site-space-5;
   }
 
   .kn-group-label {
+    background: $site-pill;
     border: 0;
-    color: $site-muted;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    margin: 0 0 $site-space-3;
-    padding: 0;
-    text-transform: uppercase;
-
-    span {
-      font-weight: 500;
-      margin-left: $site-space-1;
-    }
+    border-radius: $site-radius-lg;
+    color: $site-nav-fg;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    margin: 0;
+    padding: $site-space-2 $site-space-3;
+    text-align: center;
+    text-transform: none;
+    align-self: start;
   }
 
   .kn-cards {
-    display: grid;
+    border-left: 2px solid $site-border;
+    display: flex;
+    flex-direction: column;
     gap: $site-space-3;
-    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    padding-left: $site-space-5;
   }
 
   .kn-card {
@@ -781,6 +785,19 @@ figure figcaption,
     flex-direction: column;
     gap: $site-space-3;
     padding: $site-space-4;
+    position: relative;
+
+    // The dot on the line.
+    &::before {
+      background: $site-border;
+      border-radius: 50%;
+      content: "";
+      height: 0.6rem;
+      left: calc(-#{$site-space-5} - 0.3rem - 1px);
+      position: absolute;
+      top: 1.9rem;
+      width: 0.6rem;
+    }
   }
 
   .kn-head {
@@ -791,7 +808,7 @@ figure figcaption,
     h3 {
       border: 0;
       flex: 1 1 auto;
-      font-size: $h3-font-size;
+      font-size: $h4-font-size;
       margin: 0;
       padding: 0;
     }
@@ -815,34 +832,34 @@ figure figcaption,
   }
 
   .kn-area {
-    background: $site-pill;
+    background: $site-accent-soft;
     border-radius: 999px;
-    color: $site-muted;
+    color: $site-accent;
     font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.15rem 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.8rem;
+    text-transform: uppercase;
     white-space: nowrap;
   }
 
   .kn-desc {
-    flex: 1 1 auto;
     margin: 0;
   }
 
   .kn-install {
     align-items: center;
-    background: $code-bg;
-    border: 1px solid $site-border;
-    border-radius: $site-radius;
-    display: flex;
-    justify-content: space-between;
-    padding: $site-space-1 $site-space-1 $site-space-1 $site-space-3;
+    align-self: flex-start;
+    display: inline-flex;
+    gap: $site-space-2;
 
     code {
-      background: none;
+      background: $code-bg;
+      border: 1px solid $site-border;
+      border-radius: $site-radius;
       color: inherit;
       font-size: 0.85rem;
-      padding: 0;
+      padding: $site-space-1 $site-space-3;
     }
   }
 
@@ -861,11 +878,11 @@ figure figcaption,
   }
 
   .kn-foot {
-    border-top: 1px solid $site-border;
+    align-items: center;
     display: flex;
-    flex-direction: column;
-    gap: $site-space-2;
-    padding-top: $site-space-3;
+    flex-wrap: wrap;
+    gap: $site-space-2 $site-space-3;
+    justify-content: space-between;
   }
 
   .kn-meta,
@@ -874,7 +891,7 @@ figure figcaption,
     display: flex;
     flex-wrap: wrap;
     font-size: 0.85rem;
-    gap: $site-space-1 $site-space-3;
+    gap: $site-space-2 $site-space-3;
     margin: 0;
   }
 
@@ -883,15 +900,23 @@ figure figcaption,
   }
 
   .kn-links a {
-    font-weight: 600;
+    align-items: center;
+    border: 1px solid $site-border;
+    border-radius: $site-radius;
+    color: inherit;
+    display: inline-flex;
+    font-weight: 500;
+    min-height: $site-target;
+    padding: 0 $site-space-3;
     text-decoration: none;
 
     &:hover {
-      text-decoration: underline;
+      border-color: $site-accent;
+      color: $site-accent;
     }
 
     .bi {
-      margin-right: 0.3rem;
+      margin-right: 0.35rem;
     }
   }
 
@@ -925,6 +950,38 @@ figure figcaption,
       background: $site-pill;
       color: $site-muted;
     }
+  }
+
+  @media (max-width: 700px) {
+    .kn-group {
+      grid-template-columns: 1fr;
+    }
+
+    .kn-group-label {
+      justify-self: start;
+    }
+
+    .kn-cards {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .kn-card::before {
+      display: none;
+    }
+  }
+}
+
+.kn-software-intro {
+  max-width: 48rem;
+
+  .kn-eyebrow {
+    color: $site-muted;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin: $site-space-4 0 $site-space-1;
+    text-transform: uppercase;
   }
 }
 
