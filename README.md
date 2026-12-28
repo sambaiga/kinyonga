@@ -7,7 +7,7 @@
 
 <p align="center">
   <strong>Start every new document already looking right.</strong><br>
-  Five ready-made Quarto templates (CV, letter, slides, one-pager and book), one shared brand, and a one-command generator.
+  Six ready-made Quarto templates (CV, letter, slides, one-pager, book and website), one shared brand, and a one-command generator.
 </p>
 
 <p align="center">
@@ -26,6 +26,7 @@
     <td align="center"><a href="docs/images/slides.png"><img src="docs/images/slides.png" alt="Two sample slides: a blue divider and a slide with a chart" width="160"></a></td>
     <td align="center"><a href="docs/images/onepager.png"><img src="docs/images/onepager.png" alt="Sample one-page explainer with numbered sections and a figure" width="160"></a></td>
     <td align="center"><a href="docs/images/book.png"><img src="docs/images/book.png" alt="Sample book chapter with a chart, a table and a remark box" width="160"></a></td>
+    <td align="center"><a href="docs/images/site.png"><img src="docs/images/site.png" alt="Sample personal website with a navbar, a highlights carousel and a news list" width="160"></a></td>
   </tr>
   <tr>
     <td align="center"><strong>Letter</strong><br><sub>PDF</sub></td>
@@ -33,6 +34,7 @@
     <td align="center"><strong>Slides</strong><br><sub>Web slides</sub></td>
     <td align="center"><strong>One-pager</strong><br><sub>PDF</sub></td>
     <td align="center"><strong>Book</strong><br><sub>Web and PDF</sub></td>
+    <td align="center"><strong>Website</strong><br><sub>Web</sub></td>
   </tr>
 </table>
 
@@ -73,7 +75,7 @@ It uses [Quarto](https://quarto.org), a free tool that turns plain text files in
 | If you are... | Kinyonga gives you... |
 |:--|:--|
 | **A job seeker** | A matching CV and cover letter, with a CV that hiring software can read |
-| **A researcher or student** | Slides, one-page summaries and full books that share one style |
+| **A researcher or student** | Slides, one-page summaries, full books and a personal website that share one style |
 | **A team lead** | One brand file, so every document from the team looks the same |
 
 ## Quick start
@@ -147,6 +149,8 @@ Step 1 works as written, because `uvx` runs on Windows. The `make` command is no
 | `make review` | `uv run quarto render --profile review --to kinyonga-book-typst` |
 | `make ats` | `uv run quarto render cv.qmd --to kinyonga-cv-typst -M ats:true -o cv-ats.pdf` |
 | `make timing` | `uv run python -m tools.kn timing deck.qmd` |
+| `make site` (website) | `uv run quarto render` |
+| `make audit` (website) | `uv run quarto render` and then `uv run python -m tools.kn site-audit` |
 
 `make press` and `make clean` use Unix tools, so on Windows use WSL for them. We have tested these commands on macOS only.
 
@@ -229,7 +233,7 @@ The print edition needs two more tools:
 
 ## Create a website
 
-The `site` profile is a personal website with a home page with a highlights carousel and your latest news, an about page, a blog, projects, software, talks and publications. It has a light navbar with your logo, search, a dark mode, filterable card listings, a feed, a sitemap and the tags that search engines and social networks read.
+The `site` profile is a personal website. Its home page has a highlights carousel and your latest news, and it also has an about page, a blog, projects, software, talks and publications. It comes with a light navbar and your logo, search, a dark mode, filterable card listings, a feed, a sitemap, the tags that search engines and social networks read, and an audit (`make audit`) that checks the finished site.
 
 ```bash
 uvx --from git+https://github.com/sambaiga/kinyonga kinyonga new my-site --profile site --owner <your-github-user> --author "Your Name" --email you@example.org
