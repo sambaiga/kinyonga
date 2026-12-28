@@ -226,6 +226,18 @@ The print edition needs two more tools:
 
 </details>
 
+## Publish on GitHub Pages
+
+The `book` and `slides` profiles come with a `pages.yaml` workflow that builds the web version and publishes it on GitHub Pages. You set it up once:
+
+1. Push your project to a new GitHub repository.
+2. Open **Settings > Pages** and choose **GitHub Actions** as the source.
+3. Push to `main`. The workflow renders the document and publishes it at `https://<your-user>.github.io/<repository>/`. A pull request builds the site without publishing it.
+
+A repository named `<your-user>.github.io` is published at `https://<your-user>.github.io/` instead, which suits a personal site.
+
+To see the result on your own computer first, run `uv run quarto render --to kinyonga-book-html` for a book, or `make all` for slides, and open the file in `rendered_output/`.
+
 ## How it keeps documents consistent
 
 - **The same result on every computer.** Each project uses one fixed version of Quarto.
