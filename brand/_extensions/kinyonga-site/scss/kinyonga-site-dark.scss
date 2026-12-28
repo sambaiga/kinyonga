@@ -1,6 +1,7 @@
 /*-- scss:defaults --*/
 @import "../tokens/tokens";
 @import "../shared/components";
+@import "site-tokens";
 
 // Dark theme: the same structure on the night colours of the brand, in the same shared rules.
 
@@ -29,8 +30,6 @@ $font-family-sans-serif: $kn-font-body, "Segoe UI", system-ui, sans-serif !defau
 $headings-font-family:   $kn-font-heading, "Segoe UI", system-ui, sans-serif !default;
 $headings-font-weight:   600;
 $headings-color:         $kn-tint-slate;
-$font-size-base:         1.0625rem;
-$line-height-base:       1.75;
 
 /*-- scss:rules --*/
 

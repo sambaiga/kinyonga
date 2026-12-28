@@ -41,3 +41,7 @@ On Windows without `make`, use `uv run quarto preview` and `uv run quarto render
 1. Push the project to GitHub. Name the repository `<your-user>.github.io` for a site at the root of your address. Create the project under that name as well, so that `site-url` has no folder after it.
 2. Open **Settings > Pages** and choose **GitHub Actions** as the source.
 3. Push to `main`. The workflow builds the site, audits it and publishes it. A pull request builds and audits without publishing.
+
+## Design
+
+The look follows one small system, in `_extensions/kinyonga-site/scss/_site-tokens.scss`: a 1.25 type scale, an 8px spacing grid, three radii, a resting and a lifted shadow, and two motion speeds. Colours come only from the brand tokens, text pairs meet WCAG AA contrast in the light and the dark theme (`make check` tests them), every control is at least 2.25rem high, and motion stops for readers who ask for less of it. Change the brand in `brand.yml` rather than the theme files.

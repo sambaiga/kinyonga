@@ -20,3 +20,16 @@ contrast:
   - {text: rule, background: ink, minimum: 4.5}
   - {text: blue-soft, background: ink, minimum: 4.5}
   - {text: white, background: ink, minimum: 4.5}
+  # The pairs of the website: muted text on a card, links on cards and chips, the active link of the navbar, and the
+  # dark theme.
+  - {text: slate-dark, background: panel, minimum: 4.5}
+  - {text: blue, background: panel, minimum: 4.5}
+  - {text: blue, background: tint-gray, minimum: 4.5}
+  - {text: slate-dark, background: tint-gray, minimum: 4.5}
+  - {text: white, background: navy, minimum: 4.5}
+  - {text: white, background: night-blue, minimum: 4.5}
+  - {text: slate-pale, background: ink, minimum: 4.5}
+  - {text: slate-pale, background: ink-deep, minimum: 4.5}
+  - {text: sky-bright, background: night-blue, minimum: 4.5}
+  - {text: sky-bright, background: ink, minimum: 4.5}
+  - {text: ink-deep, background: sky-bright, minimum: 4.5}

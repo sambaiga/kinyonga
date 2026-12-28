@@ -1,6 +1,7 @@
 /*-- scss:defaults --*/
 @import "../tokens/tokens";
 @import "../shared/components";
+@import "site-tokens";
 
 // Light theme. The colours are the brand tokens; the rules are shared with the dark theme in _site-rules.scss.
 
@@ -29,8 +30,6 @@ $font-family-sans-serif: $kn-font-body, "Segoe UI", system-ui, sans-serif !defau
 $headings-font-family:   $kn-font-heading, "Segoe UI", system-ui, sans-serif !default;
 $headings-font-weight:   600;
 $headings-color:         $kn-ink;
-$font-size-base:         1.0625rem;
-$line-height-base:       1.75;
 
 /*-- scss:rules --*/
 @import "site-rules";
