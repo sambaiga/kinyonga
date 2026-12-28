@@ -1,27 +1,44 @@
-# One entry for each piece of software, newest first (the page sorts by updated, then year).
-# title, area and description are needed. status is stable, beta, alpha or archived. year starts the project and
-# updated is the year of the last release. pypi is the package name, github is owner/repository, and docs and site
-# are addresses.
+# One entry for each piece of software, in the order shown, under its group.
+# title, group, description and status are needed. group is library, tooling, community or research, and sets the
+# heading it appears under. area is a short topic (forecasting, energy, tooling) that the filter uses; the filter and
+# the search appear once the list has more than six entries. status is Active, Maintained, Community or Archived,
+# and updated is the month of the last release (2026-11). pypi is the package name (the install command and the
+# link are made from it), github is owner/repository, and docs, site, post and paper are addresses. logo is a picture
+# for the card and icon is a Bootstrap icon name; without either the card shows a box. Addresses inside this site
+# are written from the software folder, so a post is ../blog/posts/name/.
 - title: "First library"
-  area: Forecasting
-  status: stable
-  year: 2023
-  updated: 2026
+  group: library
+  area: forecasting
+  icon: graph-up
   description: "One or two sentences on what the library does and who it is for."
+  status: Active
+  updated: 2026-11
+  pypi: sample-project
+  docs: https://example.org/docs
+  github: sample-owner/sample-project
+- title: "Second library"
+  group: library
+  area: energy
+  icon: lightning-charge
+  description: "One or two sentences on what the library does and who it is for."
+  status: Maintained
+  updated: 2026-06
   pypi: sample-project
   github: sample-owner/sample-project
-  docs: https://example.org/docs
-- title: "Second tool"
-  area: Tooling
-  status: beta
-  year: 2025
-  updated: 2026
+  post: ../blog/posts/welcome/
+- title: "A developer tool"
+  group: tooling
+  area: tooling
+  icon: tools
   description: "One or two sentences on what the tool does and who it is for."
+  status: Active
+  updated: 2026-10
   github: sample-owner/sample-project
-- title: "An older project"
-  area: Research
-  status: archived
-  year: 2020
-  updated: 2022
-  description: "A project that is no longer developed, kept for reference."
-  github: sample-owner/sample-project
+- title: "A community project"
+  group: community
+  area: community
+  icon: globe
+  description: "A project you help to run, or a teaching resource that others use."
+  status: Community
+  updated: 2026-05
+  site: https://example.org

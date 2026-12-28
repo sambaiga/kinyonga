@@ -1,40 +1,72 @@
 ```{=html}
 <%
-  const STATUS = { stable: "Stable", beta: "Beta", alpha: "Alpha", archived: "Archived" };
-  const sorted = items.slice().sort((a, b) => (b.updated || b.year || 0) - (a.updated || a.year || 0));
+  const GROUPS = { library: "Libraries", tooling: "Tooling", community: "Community", research: "Research" };
+  const STATUS = { active: "lightning-fill", maintained: "shield-check", community: "globe", archived: "archive" };
+  const LINKS = [
+    ["pypi", "PyPI", "box-seam"], ["docs", "Documentation", "book"], ["site", "Website", "link-45deg"],
+    ["github", "GitHub", "github"], ["post", "Read", "journal-text"], ["paper", "Paper", "file-earmark-text"]
+  ];
+  const label = (text) => String(text).charAt(0).toUpperCase() + String(text).slice(1);
+  const package_ = (value) => String(value).replace(/\/$/, "").split("/").pop();
+  const url = {
+    pypi: (value) => (/^https?:/.test(value) ? value : "https://pypi.org/project/" + value + "/"),
+    github: (value) => (/^https?:/.test(value) ? value : "https://github.com/" + value)
+  };
   const counts = {};
-  items.forEach((s) => { if (s.area) counts[s.area] = (counts[s.area] || 0) + 1; });
+  items.forEach((item) => { if (item.area) counts[item.area] = (counts[item.area] || 0) + 1; });
   const areas = Object.keys(counts).sort();
+  const groupIds = [...new Set(items.map((item) => item.group || "library"))];
+  const controls = items.length > 6;
 %>
-<div class="kn-list">
+<div class="kn-list kn-software">
+<% if (controls) { %>
 <div class="kn-controls">
   <nav class="kn-chips" aria-label="Area of the software">
     <a href="#" data-chip="all" class="active" aria-pressed="true">All <span><%= items.length %></span></a>
 <% areas.forEach((a) => { %>
-    <a href="#" data-chip="<%= a %>" aria-pressed="false"><%= a %> <span><%= counts[a] %></span></a>
+    <a href="#" data-chip="<%= a %>" aria-pressed="false"><%= label(a) %> <span><%= counts[a] %></span></a>
 <% }) %>
   </nav>
   <input type="search" class="kn-search" data-search placeholder="Search software" aria-label="Search software">
 </div>
 <p class="kn-status" aria-live="polite" data-status></p>
 <p class="kn-empty" data-empty hidden>No software matches the current filters.</p>
+<% } %>
 
-<div class="kn-cards" data-list>
-<% sorted.forEach((s) => { %>
-  <article class="kn-card" data-item data-type="<%= s.area || '' %>" data-topic="">
-    <p class="kn-top">
-      <span class="kn-kind"><%= s.area || "" %></span>
-      <span><% if (s.status) { %><%= STATUS[s.status] || s.status %><% } %><% if (s.year) { %> · since <%= s.year %><% } %></span>
-    </p>
-    <h3 class="no-anchor"><%= s.title %></h3>
-    <p class="kn-desc"><%= s.description %></p>
-    <p class="kn-buttons">
-<% if (s.docs) { %>      <a class="kn-button kn-button--main" href="<%= s.docs %>"><i class="bi bi-book" aria-hidden="true"></i>Docs</a>
-<% } %><% if (s.pypi) { %>      <a class="kn-button" href="https://pypi.org/project/<%= s.pypi %>/"><i class="bi bi-box-seam" aria-hidden="true"></i>PyPI</a>
-<% } %><% if (s.github) { %>      <a class="kn-button" href="https://github.com/<%= s.github %>"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a>
-<% } %><% if (s.site) { %>      <a class="kn-button" href="<%= s.site %>"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Site</a>
-<% } %>    </p>
-  </article>
+<div data-list>
+<% groupIds.forEach((group) => { %>
+<section class="kn-group" data-group aria-label="<%= GROUPS[group] || label(group) %>">
+  <h2 class="kn-group-label no-anchor"><%= GROUPS[group] || label(group) %> <span data-count><%= items.filter((i) => (i.group || "library") === group).length %></span></h2>
+  <div class="kn-cards">
+<% items.filter((i) => (i.group || "library") === group).forEach((p) => { %>
+    <article class="kn-card" data-item data-type="<%= p.area || '' %>" data-topic="">
+      <div class="kn-head">
+<% if (p.logo) { %>        <img class="kn-logo" src="<%= p.logo %>" alt="" width="40" height="40">
+<% } else { %>        <span class="kn-logo kn-logo--icon"><i class="bi bi-<%= p.icon || 'box' %>" aria-hidden="true"></i></span>
+<% } %>        <h3 class="no-anchor"><%= p.title %></h3>
+<% if (p.area) { %>        <span class="kn-area"><%= label(p.area) %></span>
+<% } %>      </div>
+      <p class="kn-desc"><%= p.description %></p>
+<% if (p.pypi) { %>
+      <div class="kn-install">
+        <code>pip install <%= package_(p.pypi) %></code>
+        <button type="button" class="kn-copy" data-copy="pip install <%= package_(p.pypi) %>" aria-label="Copy the install command"><i class="bi bi-clipboard" aria-hidden="true"></i></button>
+      </div>
+<% } %>
+      <div class="kn-foot">
+        <p class="kn-meta">
+<% if (p.status) { %>          <span class="kn-pill kn-pill--<%= String(p.status).toLowerCase() %>"><i class="bi bi-<%= STATUS[String(p.status).toLowerCase()] || 'star-fill' %>" aria-hidden="true"></i><%= p.status %></span>
+<% } %><% if (p.updated) { %>          <span>Updated <%= p.updated %></span>
+<% } %>        </p>
+        <p class="kn-links">
+<% LINKS.forEach(([key, name, icon]) => { if (p[key]) { %>          <a href="<%= url[key] ? url[key](p[key]) : p[key] %>"><i class="bi bi-<%= icon %>" aria-hidden="true"></i><%= name %></a>
+<% } }) %><% if (!LINKS.some(([key]) => p[key])) { %>          <span class="kn-private"><i class="bi bi-lock" aria-hidden="true"></i>Private repository</span>
+<% } %>        </p>
+      </div>
+    </article>
+<% }) %>
+  </div>
+</section>
 <% }) %>
 </div>
 </div>

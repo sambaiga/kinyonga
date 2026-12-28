@@ -17,7 +17,7 @@ A personal website with a home page, an about page, a blog, projects, talks and 
 | A project | Create `projects/items/<name>.qmd` in the same way |
 | A highlight on the home page | Add a slide to `highlights.yml` (tag, title, description, link and an optional background image) |
 | A piece of news | Add an entry to `news.yml` (date, title, a short category and a link); the home page shows the five newest |
-| A piece of software | Add an entry to `software/software.yml` (title, area, description, status, and optional PyPI, GitHub, docs and site links) |
+| A piece of software | Add an entry to `software/software.yml` (title, group, area, description, status, and optional logo, PyPI package, GitHub, docs, site, post and paper links). Cards are grouped under Libraries, Tooling and Community, show the install command with a copy button, and get area filters once there are more than six |
 | A talk | Add an entry to `talks/talks.yml` (year, venue, type, topic, and optional slides, video and event links) |
 | A publication | Add an entry to `publications/publications.yml` (year, type, venue, and optional abstract, PDF, DOI and code links) |
 
