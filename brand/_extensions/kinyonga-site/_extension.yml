@@ -7,7 +7,7 @@
 # (`project: brand:`) and sets site-url, so canonical links, the sitemap and the feeds are written.
 
 title: kinyonga site
-author: sambaiga
+author: Anthony Faustine
 version: 0.1.1
 quarto-required: ">=1.11.0"
 

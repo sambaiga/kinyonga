@@ -6,7 +6,7 @@
 # hyphen. brand.yml, tokens/ and fonts/ here are copies written by `kinyonga sync`; never edit them.
 
 title: kinyonga one-pager
-author: sambaiga
+author: Anthony Faustine
 version: 0.1.1
 quarto-required: ">=1.9.0"
 

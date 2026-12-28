@@ -47,7 +47,7 @@ class Project:
     profile: str
     owner: str = "sambaiga"
     description: str = "A document project in the kinyonga brand"
-    author: str = "sambaiga"
+    author: str = "Anthony Faustine"
     email: str = "sambaiga@gmail.com"
 
 

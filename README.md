@@ -233,7 +233,7 @@ The print edition needs two more tools:
 
 ## Create a website
 
-The `site` profile is a personal website. Its home page has a highlights carousel and your latest news, and it also has an about page, a blog, projects, software, talks and publications. It comes with a light navbar and your logo, search, a dark mode, filterable card listings, a feed, a sitemap, the tags that search engines and social networks read, and an audit (`make audit`) that checks the finished site.
+The `site` profile is a personal website. Its home page has a highlights carousel and your latest news, and it also has an about page, a blog, projects, software, talks and publications. It comes with a light navbar and your logo, search, a dark mode, filterable card listings, a feed, a sitemap, the tags that search engines and social networks read, a CC BY 4.0 licence line in the footer and on every post, and an audit (`make audit`) that checks the finished site.
 
 ```bash
 uvx --from git+https://github.com/sambaiga/kinyonga kinyonga new my-site --profile site --owner <your-github-user> --author "Your Name" --email you@example.org
@@ -302,7 +302,7 @@ To see the result on your own computer first, run `uv run quarto render --to kin
 ## Good to know
 
 - **A new project is a snapshot.** It does not update when Kinyonga changes. To update an older project, compare it with a newly created one.
-- **Add your own name.** Without `--author` and `--email`, a new project uses the details of Kinyonga's author. You can correct them later in `profile.yml`.
+- **Add your own name.** Without `--author` and `--email`, a new project uses the details of Kinyonga's author, Anthony Faustine. You can correct them later in `profile.yml`.
 - **Project names** use lower-case letters, numbers and single hyphens, such as `my-cv`.
 
 ## Contributing
@@ -311,4 +311,4 @@ Want to change Kinyonga itself? See [CONTRIBUTING.md](CONTRIBUTING.md) for the s
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE). Fonts, icons and templates made by others are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+Copyright 2026 Anthony Faustine. Apache-2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Fonts, icons and templates made by others are listed in [THIRD_PARTY.md](THIRD_PARTY.md).

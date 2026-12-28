@@ -5,7 +5,7 @@
 # copies written by `kinyonga sync` from the project's brand.yml; never edit them.
 
 title: kinyonga letter
-author: sambaiga
+author: Anthony Faustine
 version: 0.1.1
 quarto-required: ">=1.9.0"
 

@@ -152,3 +152,15 @@ def test_a_personal_site_repository_is_published_at_the_root_of_the_address(tmp_
     assert 'site-url: "https://ada.github.io"' in (created / "_quarto.yml").read_text(encoding="utf-8")
     assert "https://ada.github.io/sitemap.xml" in (created / "robots.txt").read_text(encoding="utf-8")
     assert 'name = "ada.github.io"' in (created / "pyproject.toml").read_text(encoding="utf-8")
+
+
+def test_a_new_project_names_the_kit_author_in_the_notice_and_the_profile_by_default(tmp_path: Path):
+    created = new_project(Project("my-letter", "letter"), tmp_path / "my-letter", git=False)
+    assert "Copyright 2026 Anthony Faustine" in (created / "NOTICE").read_text(encoding="utf-8")
+    assert "author: Anthony Faustine" in (created / "profile.yml").read_text(encoding="utf-8")
+
+
+def test_the_site_footer_and_posts_carry_the_licence(tmp_path: Path):
+    created = new_project(Project("my-site", "site", owner="ada"), tmp_path / "my-site", git=False)
+    assert "CC BY 4.0" in (created / "_quarto.yml").read_text(encoding="utf-8")
+    assert 'license: "CC BY"' in (created / "blog" / "posts" / "_metadata.yml").read_text(encoding="utf-8")
