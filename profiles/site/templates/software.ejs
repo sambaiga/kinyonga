@@ -36,7 +36,7 @@
 <div data-list>
 <% groupIds.forEach((group) => { %>
 <section class="kn-group" data-group aria-label="<%= GROUPS[group] || label(group) %>">
-  <h2 class="kn-group-label no-anchor"><%= GROUPS[group] || label(group) %> <span data-count><%= items.filter((i) => (i.group || "library") === group).length %></span></h2>
+  <h2 class="kn-group-label no-anchor"><%= GROUPS[group] || label(group) %></h2>
   <div class="kn-cards">
 <% items.filter((i) => (i.group || "library") === group).forEach((p) => { %>
     <article class="kn-card" data-item data-type="<%= p.area || '' %>" data-topic="">
