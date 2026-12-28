@@ -36,7 +36,7 @@
   </tr>
 </table>
 
-<p align="center"><sub>These are the sample documents that Kinyonga creates. Click one to see it larger, or <a href="https://sambaiga.github.io/kinyonga/">open the live samples</a>: the web book, the slides and the PDFs.</sub></p>
+<p align="center"><sub>These are the sample documents that Kinyonga creates. Click one to see it larger, or <a href="https://sambaiga.github.io/kinyonga/">open the live samples</a>: the web book, the slides, the website and the PDFs.</sub></p>
 
 ## What is Kinyonga?
 
@@ -163,7 +163,7 @@ Pick a type with `--profile`:
 | **`slides`** | Talks and lectures | Web slides | `deck.qmd` | [Web slides](https://sambaiga.github.io/kinyonga/slides/deck.html) |
 | **`onepager`** | Explaining one idea in a page or two | PDF | `onepager.qmd` | [PDF](docs/samples/onepager.pdf) |
 | **`book`** | Long work with chapters and references | Web book and PDF | `index.qmd`, `ch1.qmd` | [Web book](https://sambaiga.github.io/kinyonga/book/), [PDF](docs/samples/book.pdf) (review edition) |
-| **`site`** | A personal website with blog, projects, talks and publications | Website | `index.qmd`, `about.qmd`, `blog/` | See [Create a website](#create-a-website) |
+| **`site`** | A personal website with blog, projects, talks and publications | Website | `index.qmd`, `about.qmd`, `blog/` | [Website](https://sambaiga.github.io/kinyonga/site/), see [Create a website](#create-a-website) |
 
 Create your document with `make all`. For a book, use `make review` for a fast draft and `make book` for the final version (it builds the web and print editions together).
 

@@ -1,7 +1,7 @@
 name: Samples site
 
 # Builds the sample documents of every profile from the current main and publishes them with GitHub Pages:
-# the web book, the slides and the PDFs. A pull request builds the site without publishing it.
+# the web book, the slides, the website and the PDFs. A pull request builds the site without publishing it.
 
 concurrency:
   group: pages
@@ -42,6 +42,8 @@ jobs:
           for profile in letter cv onepager slides book; do
             uv run --project . python -m kinyonga new "sample-$profile" --profile "$profile" --dest "$RUNNER_TEMP/samples" --no-git
           done
+          uv run --project . python -m kinyonga new sample-site --profile site --dest "$RUNNER_TEMP/samples" --no-git \
+            --owner sambaiga --author "Ada Example" --email ada@example.org
       - name: Render the letter, the CV, the one-pager and the slides
         run: |
           for profile in letter cv onepager slides; do
@@ -52,10 +54,18 @@ jobs:
           cd "$RUNNER_TEMP/samples/sample-book"
           uv sync
           uv run quarto render --to kinyonga-book-html
+      - name: Render and audit the website
+        run: |
+          cd "$RUNNER_TEMP/samples/sample-site"
+          # The sample is published in a folder of the samples site, so its address carries that folder.
+          sed -i 's#https://sambaiga.github.io/sample-site#https://sambaiga.github.io/kinyonga/site#' _quarto.yml robots.txt
+          uv sync
+          uv run quarto render
+          uv run python -m tools.kn site-audit
       - name: Assemble the site
         run: |
           site="$RUNNER_TEMP/site"
-          mkdir -p "$site/pdf" "$site/slides"
+          mkdir -p "$site/pdf" "$site/slides" "$site/site"
           cp docs/site/index.html docs/site/robots.txt docs/site/sitemap.xml "$site/"
           mkdir -p "$site/images"
           cp brand/assets/favicon.svg "$site/favicon.svg"
@@ -65,6 +75,7 @@ jobs:
           cp "$RUNNER_TEMP/samples/sample-onepager/rendered_output/onepager.pdf" "$site/pdf/"
           cp -R "$RUNNER_TEMP/samples/sample-slides/rendered_output/." "$site/slides/"
           cp -R "$RUNNER_TEMP/samples/sample-book/rendered_output" "$site/book"
+          cp -R "$RUNNER_TEMP/samples/sample-site/rendered_output/." "$site/site/"
           touch "$site/.nojekyll"
           echo "SITE=$site" >> "$GITHUB_ENV"
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3
