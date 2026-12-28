@@ -2,3 +2,6 @@
 freeze: true
 toc: true
 title-block-banner: false
+# The posts are shared under CC BY 4.0: Quarto adds a Reuse section with the licence to each post. Change it here and in
+# the footer of _quarto.yml if you want another licence.
+license: "CC BY"

@@ -8,3 +8,8 @@ identity:
   url: example.org
   linkedin: sample
   github: sample-owner
+  # Optional, shown in the footer of the website: delete a line here and its link in _quarto.yml if you have none.
+  schedule: https://calendly.com/sample-owner
+  orcid: "0000-0000-0000-0000"
+  pgp-key: https://keys.openpgp.org/search?q=sample@example.org
+  pgp-fingerprint: "0000 0000 0000 0000 0000 0000 0000 0000 0000 0000"

@@ -41,6 +41,11 @@ enough.
 ## Open to
 
 Say what you are open to: collaborations, talks, mentoring or a conversation.
+
+::: {.kn-actions}
+[Download CV <i class="bi bi-download" aria-hidden="true"></i>](files/cv.pdf){.kn-primary}
+[Schedule a chat <i class="bi bi-calendar-event" aria-hidden="true"></i>]({{< meta identity.schedule >}})
+:::
 :::
 
 :::
