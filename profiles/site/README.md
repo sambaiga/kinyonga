@@ -4,7 +4,7 @@ A personal website with a home page, an about page, a blog, projects, talks and 
 
 ## Make it yours
 
-1. Put your name, email and links under `identity` in `profile.yml`.
+1. Put your name, email and links under `identity` in `profile.yml`, with your ORCID, the address of your PGP key and its fingerprint for the footer. If you have none of these, delete the line in `profile.yml` and its link in the `page-footer` of `_quarto.yml`.
 2. Set `site-url` and `repo-url` in `_quarto.yml` (a new project already has them) and the links in the navbar.
 3. Replace `assets/avatar.svg` with your photo and `images/social.png` (1200 by 630) with your own share card.
 4. Rewrite `index.qmd` and `about.qmd`. Edit the slides of the home page in `highlights.yml` and delete the file's entries if you have nothing to highlight.

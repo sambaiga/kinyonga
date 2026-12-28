@@ -1169,6 +1169,7 @@ figure figcaption,
   align-items: center;
   display: inline-flex;
   min-height: $site-target;
+  gap: 0.35rem;
 }
 
 .kn-list .kn-chips a {
@@ -1223,5 +1224,30 @@ figure figcaption,
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+// ── Footer: the licence line, the links and the key fingerprint ─────────────
+
+.nav-footer {
+  .kn-foot-links a {
+    margin: 0 $site-space-2;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .kn-foot-print {
+    color: $site-muted;
+    font-size: 0.8rem;
+
+    code {
+      background: none;
+      color: inherit;
+      overflow-wrap: anywhere;
+      padding: 0;
+    }
   }
 }

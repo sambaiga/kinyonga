@@ -164,3 +164,9 @@ def test_the_site_footer_and_posts_carry_the_licence(tmp_path: Path):
     created = new_project(Project("my-site", "site", owner="ada"), tmp_path / "my-site", git=False)
     assert "CC BY 4.0" in (created / "_quarto.yml").read_text(encoding="utf-8")
     assert 'license: "CC BY"' in (created / "blog" / "posts" / "_metadata.yml").read_text(encoding="utf-8")
+    config = (created / "_quarto.yml").read_text(encoding="utf-8")
+    for field in ("identity.orcid", "identity.pgp-key", "identity.pgp-fingerprint", "https://github.com/ada/my-site"):
+        assert field in config
+    profile = (created / "profile.yml").read_text(encoding="utf-8")
+    assert "orcid:" in profile
+    assert "pgp-fingerprint:" in profile

@@ -78,7 +78,8 @@ website:
   page-footer:
     center: |
       © {{< meta author >}} · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Built with [Quarto](https://quarto.org/) and [kinyonga](https://github.com/sambaiga/kinyonga)<br>
-      [Email](mailto:{{< meta identity.email >}}) · [GitHub](https://github.com/{{< meta identity.github >}}) · [LinkedIn](https://www.linkedin.com/in/{{< meta identity.linkedin >}})
+      <span class="kn-foot-links">[<i class="bi bi-person-badge" aria-hidden="true"></i> ORCID](https://orcid.org/{{< meta identity.orcid >}}) [<i class="bi bi-key" aria-hidden="true"></i> PGP key]({{< meta identity.pgp-key >}}) [<i class="bi bi-github" aria-hidden="true"></i> Source](https://github.com/sample-owner/sample-project)</span><br>
+      <span class="kn-foot-print">PGP fingerprint <code>{{< meta identity.pgp-fingerprint >}}</code></span>
 
 format:
   kinyonga-site-html: default
