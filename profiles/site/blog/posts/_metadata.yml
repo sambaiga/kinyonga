@@ -1,0 +1,4 @@
+# Applies to every post: a post is a page with a date, a description and categories. A draft is not published.
+freeze: true
+toc: true
+title-block-banner: false

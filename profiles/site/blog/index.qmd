@@ -1,0 +1,17 @@
+---
+title: "Blog"
+description: "Notes and essays."
+page-layout: full
+toc: false
+listing:
+  contents: posts
+  type: grid
+  grid-columns: 3
+  sort: "date desc"
+  categories: true
+  filter-ui: true
+  feed: true
+  fields: [image, date, title, description, categories, reading-time]
+  max-description-length: 180
+  image-placeholder: ../assets/mark.svg
+---

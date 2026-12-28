@@ -9,6 +9,7 @@ def test_a_synced_project_passes_the_check(project: Path):
         "kinyonga-cv",
         "kinyonga-letter",
         "kinyonga-onepager",
+        "kinyonga-site",
         "kinyonga-slides",
     ]
     assert check_project(project) == []

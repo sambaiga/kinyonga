@@ -1,0 +1,12 @@
+# One entry for each talk. `path` opens the slides or the video, `subtitle` is the event and the place, `image` is a
+# picture of the first slide (leave it out to show the brand mark) and `categories` are the chips that filter the page.
+- title: "A talk title"
+  subtitle: "Event name, City"
+  date: 2026-03-14
+  categories: [conference, forecasting]
+  path: https://example.org/slides
+- title: "An earlier talk"
+  subtitle: "Another event, City"
+  date: 2025-06-02
+  categories: [invited, teaching]
+  path: https://example.org/slides-2

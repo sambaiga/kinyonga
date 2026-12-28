@@ -1,0 +1,46 @@
+---
+title: "About"
+description: "Who I am, what I work on and how to reach me."
+page-layout: full
+toc: false
+---
+
+::: {.columns}
+
+::: {.column width="30%"}
+::: {.kn-profile}
+![](assets/avatar.svg){.kn-avatar fig-alt="A portrait placeholder: replace it with your own photo."}
+
+## {{< meta author >}}
+
+<p class="kn-role">Your role, Your organisation</p>
+
+::: {.kn-pills}
+[<i class="bi bi-github" aria-hidden="true"></i> GitHub](https://github.com/{{< meta identity.github >}}){rel="me"}
+[<i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn](https://www.linkedin.com/in/{{< meta identity.linkedin >}}){rel="me"}
+[<i class="bi bi-envelope-at" aria-hidden="true"></i> Email](mailto:{{< meta identity.email >}})
+:::
+:::
+:::
+
+::: {.column width="70%"}
+Write a short profile here: who you are, what you work on and what you care about. A few honest paragraphs are
+enough.
+
+## What I work on
+
+- A first area of work, in one line.
+- A second area of work, in one line.
+- A third area of work, in one line.
+
+## Education
+
+- **Degree and subject**, University, Country
+- **Degree and subject**, University, Country
+
+## Open to
+
+Say what you are open to: collaborations, talks, mentoring or a conversation.
+:::
+
+:::

@@ -1,0 +1,15 @@
+---
+title: "Publications"
+description: "Papers, articles and reports."
+page-layout: full
+toc: false
+listing:
+  contents: publications.yml
+  type: grid
+  grid-columns: 2
+  sort: "date desc"
+  categories: true
+  filter-ui: true
+  fields: [image, date, title, author, description, categories]
+  image-placeholder: ../assets/mark.svg
+---

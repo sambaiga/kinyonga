@@ -1,0 +1,14 @@
+# One entry for each publication. `path` opens the paper (a DOI link is best), `author` lists the authors,
+# `description` is the venue and `categories` are the chips that filter the page.
+- title: "A paper title"
+  author: "A. Author, B. Coauthor"
+  description: "Journal or conference name, 2026"
+  date: 2026-02-01
+  categories: [journal, forecasting]
+  path: https://doi.org/10.0000/example
+- title: "An earlier paper"
+  author: "A. Author"
+  description: "Journal or conference name, 2025"
+  date: 2025-05-01
+  categories: [conference, energy]
+  path: https://doi.org/10.0000/example-2

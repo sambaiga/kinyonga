@@ -1,0 +1,15 @@
+---
+title: "Talks"
+description: "Talks, workshops and posters, with slides."
+page-layout: full
+toc: false
+listing:
+  contents: talks.yml
+  type: grid
+  grid-columns: 3
+  sort: "date desc"
+  categories: true
+  filter-ui: true
+  fields: [image, date, title, subtitle, categories]
+  image-placeholder: ../assets/mark.svg
+---

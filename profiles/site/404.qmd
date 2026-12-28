@@ -1,0 +1,16 @@
+---
+title: "Page not found"
+pagetitle: "Page not found"
+description: "The page you asked for does not exist."
+toc: false
+page-layout: full
+title-block-banner: false
+---
+
+::: {.kn-notfound}
+<p class="kn-code" aria-hidden="true">404</p>
+
+## This page does not exist
+
+It may have moved, or the address may be mistyped. [Go to the home page](index.qmd) or [read the blog](blog/index.qmd).
+:::

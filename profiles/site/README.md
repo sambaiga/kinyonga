@@ -1,0 +1,38 @@
+# Sample project
+
+A personal website with a home page, an about page, a blog, projects, talks and publications. It is built with [Quarto](https://quarto.org) in the kinyonga brand.
+
+## Make it yours
+
+1. Put your name, email and links under `identity` in `profile.yml`.
+2. Set `site-url` and `repo-url` in `_quarto.yml` (a new project already has them) and the links in the navbar.
+3. Replace `assets/avatar.svg` with your photo and `images/social.png` (1200 by 630) with your own share card.
+4. Rewrite `index.qmd` and `about.qmd`. Delete the featured block on the home page if you have nothing to feature.
+
+## Add content
+
+| To add | Do this |
+|---|---|
+| A blog post | Create `blog/posts/<name>/index.qmd` with `title`, `date`, `description` and `categories` |
+| A project | Create `projects/items/<name>.qmd` in the same way |
+| A talk | Add an entry to `talks/talks.yml` |
+| A publication | Add an entry to `publications/publications.yml` |
+
+Add `draft: true` to a post to keep it out of the published site.
+
+## Work on it
+
+| Command | What it does |
+|---|---|
+| `make preview` | Opens a live preview that reloads when you save |
+| `make site` | Builds the whole site into `rendered_output/` |
+| `make audit` | Builds the site and checks titles, descriptions, image text, links and the files search engines need |
+| `make check` | Checks the brand files, fonts and spelling |
+
+On Windows without `make`, use `uv run quarto preview` and `uv run quarto render`.
+
+## Publish on GitHub Pages
+
+1. Push the project to GitHub. Name the repository `<your-user>.github.io` for a site at the root of your address.
+2. Open **Settings > Pages** and choose **GitHub Actions** as the source.
+3. Push to `main`. The workflow builds the site, audits it and publishes it. A pull request builds and audits without publishing.

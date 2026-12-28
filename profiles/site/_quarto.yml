@@ -1,0 +1,79 @@
+# A Quarto website in the kinyonga brand. `make site` renders it into rendered_output, `make preview` serves it.
+# Who you are is read from profile.yml (name, email, links), so it is written once; the site title, the description
+# and the address below are the only other places to edit.
+quarto-required: ">=1.11.0"
+
+project:
+  type: website
+  output-dir: rendered_output
+  brand: brand.yml
+  resources:
+    - robots.txt
+  # Repairs what the themes do to the rendered pages: the Google font import and two accessibility details.
+  post-render:
+    - uv run python -m tools.kn site-clean
+
+metadata-files:
+  - profile.yml
+
+lang: en
+freeze: auto
+execute:
+  echo: false
+  warning: false
+
+website:
+  title: "Sample Author"
+  description: "Sample description"
+  # The address of the published site: https://<user>.github.io for a repository named <user>.github.io,
+  # otherwise https://<user>.github.io/<repository>. Canonical links, the sitemap and the feeds need it.
+  site-url: "https://sample-owner.github.io/sample-project"
+  repo-url: "https://github.com/sample-owner/sample-project"
+  favicon: assets/favicon.svg
+  image: images/social.png
+  image-alt: "Sample Author"
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
+  llms-txt: true
+  draft-mode: gone
+  page-navigation: true
+  back-to-top-navigation: true
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    pinned: true
+    collapse: true
+    collapse-below: lg
+    left:
+      - text: "About"
+        href: about.qmd
+      - text: "Blog"
+        href: blog/index.qmd
+      - text: "Projects"
+        href: projects/index.qmd
+      - text: "Talks"
+        href: talks/index.qmd
+      - text: "Publications"
+        href: publications/index.qmd
+    right:
+      # The links of the icons repeat the handles of profile.yml (the generator writes the same ones in both).
+      - icon: envelope-at
+        href: mailto:sample@example.org
+        aria-label: Email
+      - icon: github
+        href: https://github.com/sample-owner
+        aria-label: GitHub
+        rel: me
+      - icon: linkedin
+        href: https://www.linkedin.com/in/sample
+        aria-label: LinkedIn
+        rel: me
+  page-footer:
+    center: |
+      © {{< meta author >}} · Built with [Quarto](https://quarto.org/) and [kinyonga](https://github.com/sambaiga/kinyonga)<br>
+      [Email](mailto:{{< meta identity.email >}}) · [GitHub](https://github.com/{{< meta identity.github >}}) · [LinkedIn](https://www.linkedin.com/in/{{< meta identity.linkedin >}})
+
+format:
+  kinyonga-site-html: default
