@@ -1,6 +1,6 @@
 ---
 title: "Software"
-description: "Open-source libraries and tools, with documentation and source."
+description: "Open-source libraries and tools, with install commands, documentation and source."
 page-layout: full
 toc: false
 listing:
@@ -11,7 +11,7 @@ listing:
   sort: false
   page-size: 1000
   max-description-length: 600
-  fields: [title, area, status, year, updated, description, pypi, github, docs, site]
+  fields: [title, group, area, icon, logo, status, updated, description, pypi, github, docs, site, post, paper]
 format:
   kinyonga-site-html:
     include-after-body:

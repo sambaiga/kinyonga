@@ -745,11 +745,33 @@ figure figcaption,
   }
 }
 
-.kn-list .kn-cards {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-  margin-top: 1rem;
+// The software page: groups, each with cards that carry a logo, an install command, a status and links.
+.kn-software {
+  .kn-group {
+    margin-top: $site-space-5;
+  }
+
+  .kn-group-label {
+    border: 0;
+    color: $site-muted;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin: 0 0 $site-space-3;
+    padding: 0;
+    text-transform: uppercase;
+
+    span {
+      font-weight: 500;
+      margin-left: $site-space-1;
+    }
+  }
+
+  .kn-cards {
+    display: grid;
+    gap: $site-space-3;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  }
 
   .kn-card {
     background: $site-surface;
@@ -757,20 +779,151 @@ figure figcaption,
     border-radius: $site-radius-lg;
     display: flex;
     flex-direction: column;
-    padding: 1.1rem 1.2rem;
+    gap: $site-space-3;
+    padding: $site-space-4;
+  }
+
+  .kn-head {
+    align-items: center;
+    display: flex;
+    gap: $site-space-3;
 
     h3 {
-      font-size: 1.15rem;
-      margin: 0.3rem 0 0.4rem;
-    }
-
-    .kn-desc {
+      border: 0;
       flex: 1 1 auto;
-      margin: 0 0 0.5rem;
+      font-size: $h3-font-size;
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+  .kn-logo {
+    border-radius: $site-radius;
+    flex: 0 0 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+    width: 2.5rem;
+
+    &--icon {
+      align-items: center;
+      background: $site-accent-soft;
+      color: $site-accent;
+      display: inline-flex;
+      font-size: 1.25rem;
+      justify-content: center;
+    }
+  }
+
+  .kn-area {
+    background: $site-pill;
+    border-radius: 999px;
+    color: $site-muted;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.15rem 0.7rem;
+    white-space: nowrap;
+  }
+
+  .kn-desc {
+    flex: 1 1 auto;
+    margin: 0;
+  }
+
+  .kn-install {
+    align-items: center;
+    background: $code-bg;
+    border: 1px solid $site-border;
+    border-radius: $site-radius;
+    display: flex;
+    justify-content: space-between;
+    padding: $site-space-1 $site-space-1 $site-space-1 $site-space-3;
+
+    code {
+      background: none;
+      color: inherit;
+      font-size: 0.85rem;
+      padding: 0;
+    }
+  }
+
+  .kn-copy {
+    background: none;
+    border: 0;
+    border-radius: $site-radius;
+    color: $site-muted;
+    cursor: pointer;
+    height: $site-target;
+    width: $site-target;
+
+    &:hover {
+      color: $site-accent;
+    }
+  }
+
+  .kn-foot {
+    border-top: 1px solid $site-border;
+    display: flex;
+    flex-direction: column;
+    gap: $site-space-2;
+    padding-top: $site-space-3;
+  }
+
+  .kn-meta,
+  .kn-links {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    gap: $site-space-1 $site-space-3;
+    margin: 0;
+  }
+
+  .kn-meta {
+    color: $site-muted;
+  }
+
+  .kn-links a {
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
     }
 
-    .kn-top {
-      justify-content: space-between;
+    .bi {
+      margin-right: 0.3rem;
+    }
+  }
+
+  .kn-private {
+    color: $site-muted;
+
+    .bi {
+      margin-right: 0.3rem;
+    }
+  }
+
+  .kn-pill {
+    background: $site-accent-soft;
+    border-radius: 999px;
+    color: $site-accent;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.15rem 0.7rem;
+
+    .bi {
+      margin-right: 0.3rem;
+    }
+
+    &--maintained,
+    &--community {
+      background: $site-pill;
+      color: $site-nav-fg;
+    }
+
+    &--archived {
+      background: $site-pill;
+      color: $site-muted;
     }
   }
 }

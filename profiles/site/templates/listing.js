@@ -1,3 +1,14 @@
+// Copies an install command: a button with data-copy puts its text on the clipboard and shows a tick for a moment.
+document.querySelectorAll("[data-copy]").forEach((button) =>
+  button.addEventListener("click", () => {
+    navigator.clipboard.writeText(button.dataset.copy).then(() => {
+      const icon = button.querySelector("i");
+      icon.className = "bi bi-clipboard-check";
+      setTimeout(() => { icon.className = "bi bi-clipboard"; }, 1500);
+    });
+  }),
+);
+
 // Filters a listing by type chip, topic and search text, and hides a year with nothing left to show.
 // Markup: [data-list] holds [data-group] (a year) with [data-item] (data-type, data-topic) inside;
 // [data-chip] links, one select[data-topic-select], one input[data-search], [data-status], [data-empty].
