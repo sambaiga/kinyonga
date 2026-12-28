@@ -43,7 +43,7 @@ jobs:
             uv run --project . python -m kinyonga new "sample-$profile" --profile "$profile" --dest "$RUNNER_TEMP/samples" --no-git
           done
           uv run --project . python -m kinyonga new sample-site --profile site --dest "$RUNNER_TEMP/samples" --no-git \
-            --owner sambaiga --author "Ada Example" --email ada@example.org
+            --owner sample-owner --author "Sample Author" --email sample@example.org
       - name: Render the letter, the CV, the one-pager and the slides
         run: |
           for profile in letter cv onepager slides; do
@@ -58,7 +58,7 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/samples/sample-site"
           # The sample is published in a folder of the samples site, so its address carries that folder.
-          sed -i 's#https://sambaiga.github.io/sample-site#https://sambaiga.github.io/kinyonga/site#' _quarto.yml robots.txt
+          sed -i 's#https://sample-owner.github.io/sample-site#https://sambaiga.github.io/kinyonga/site#' _quarto.yml robots.txt
           uv sync
           uv run quarto render
           uv run python -m tools.kn site-audit
