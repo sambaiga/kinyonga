@@ -244,7 +244,7 @@ make preview
 
 `--owner` sets the web address (`https://<your-github-user>.github.io/my-site`) in the canonical links and the sitemap. Then:
 
-- Edit your name and links in `profile.yml`, and the home and about pages in `index.qmd` and `about.qmd`.
+- Edit your name, links, ORCID, PGP key and booking page in `profile.yml`, and the home and about pages in `index.qmd` and `about.qmd`. The about page has Download CV and Schedule a chat buttons: put your CV in `files/cv.pdf` (make one with the `cv` profile).
 - Add a post under `blog/posts/` and a project under `projects/items/`. Highlights, news and software are lists in `highlights.yml`, `news.yml` and `software/software.yml`. Talks and publications are lists in `talks/talks.yml` and `publications/publications.yml`, grouped by year, with slides, video, abstract, PDF, DOI and code buttons and filters.
 - Run `make audit` to build the site and check titles, descriptions, image text, links and the sitemap.
 - Publish it with the steps below.

@@ -11,6 +11,7 @@ project:
     - robots.txt
     - templates/listing.js
     - templates/carousel.js
+    - files/**
   # Repairs what the themes do to the rendered pages: the Google font import and two accessibility details.
   post-render:
     - uv run python -m tools.kn site-clean

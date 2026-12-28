@@ -168,5 +168,10 @@ def test_the_site_footer_and_posts_carry_the_licence(tmp_path: Path):
     for field in ("identity.orcid", "identity.pgp-key", "identity.pgp-fingerprint", "https://github.com/ada/my-site"):
         assert field in config
     profile = (created / "profile.yml").read_text(encoding="utf-8")
+    assert "schedule: https://calendly.com/ada" in profile
+    assert (created / "files" / "cv.pdf").read_bytes().startswith(b"%PDF")
+    about = (created / "about.qmd").read_text(encoding="utf-8")
+    assert "files/cv.pdf" in about
+    assert "identity.schedule" in about
     assert "orcid:" in profile
     assert "pgp-fingerprint:" in profile
