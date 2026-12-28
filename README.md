@@ -163,7 +163,7 @@ Pick a type with `--profile`:
 | **`slides`** | Talks and lectures | Web slides | `deck.qmd` | [Web slides](https://sambaiga.github.io/kinyonga/slides/deck.html) |
 | **`onepager`** | Explaining one idea in a page or two | PDF | `onepager.qmd` | [PDF](docs/samples/onepager.pdf) |
 | **`book`** | Long work with chapters and references | Web book and PDF | `index.qmd`, `ch1.qmd` | [Web book](https://sambaiga.github.io/kinyonga/book/), [PDF](docs/samples/book.pdf) (review edition) |
-| **`site`** | A personal website with blog, projects, talks and publications | Website | `index.qmd`, `about.qmd`, `blog/` | [Website](https://sambaiga.github.io/kinyonga/site/), see [Create a website](#create-a-website) |
+| **`site`** | A personal website with blog, projects, software, talks and publications | Website | `index.qmd`, `about.qmd`, `blog/` | [Website](https://sambaiga.github.io/kinyonga/site/), see [Create a website](#create-a-website) |
 
 Create your document with `make all`. For a book, use `make review` for a fast draft and `make book` for the final version (it builds the web and print editions together).
 
@@ -229,7 +229,7 @@ The print edition needs two more tools:
 
 ## Create a website
 
-The `site` profile is a personal website with a home page, an about page, a blog, projects, talks and publications. It has a light navbar with your logo, search, a dark mode, filterable card listings, a feed, a sitemap and the tags that search engines and social networks read.
+The `site` profile is a personal website with a home page that shows your latest news, an about page, a blog, projects, software, talks and publications. It has a light navbar with your logo, search, a dark mode, filterable card listings, a feed, a sitemap and the tags that search engines and social networks read.
 
 ```bash
 uvx --from git+https://github.com/sambaiga/kinyonga kinyonga new my-site --profile site --owner <your-github-user> --author "Your Name" --email you@example.org
@@ -241,7 +241,7 @@ make preview
 `--owner` sets the web address (`https://<your-github-user>.github.io/my-site`) in the canonical links and the sitemap. Then:
 
 - Edit your name and links in `profile.yml`, and the home and about pages in `index.qmd` and `about.qmd`.
-- Add a post under `blog/posts/` and a project under `projects/items/`. Talks and publications are lists in `talks/talks.yml` and `publications/publications.yml`, grouped by year, with slides, video, abstract, PDF, DOI and code buttons and filters.
+- Add a post under `blog/posts/` and a project under `projects/items/`. News and software are lists in `news.yml` and `software/software.yml`. Talks and publications are lists in `talks/talks.yml` and `publications/publications.yml`, grouped by year, with slides, video, abstract, PDF, DOI and code buttons and filters.
 - Run `make audit` to build the site and check titles, descriptions, image text, links and the sitemap.
 - Publish it with the steps below.
 

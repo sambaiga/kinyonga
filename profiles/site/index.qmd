@@ -6,14 +6,14 @@ page-layout: full
 toc: false
 body-classes: kn-home
 listing:
-  id: latest-posts
-  contents: blog/posts
-  type: grid
+  id: news-listing
+  contents: news.yml
+  type: custom
+  template: templates/news.ejs
   sort: "date desc"
-  max-items: 3
-  grid-columns: 3
-  fields: [image, title, date, description]
-  image-placeholder: assets/mark.svg
+  max-items: 5
+  page-size: 5
+  fields: [date, title, category, path]
 ---
 
 ::: {.kn-hero}
@@ -57,7 +57,7 @@ One or two sentences on why it is worth a visit. Delete this block if you have n
 :::
 :::
 
-## Latest from the blog
+## News
 
-::: {#latest-posts}
+::: {#news-listing}
 :::

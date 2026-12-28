@@ -1,0 +1,27 @@
+# One entry for each piece of software, newest first (the page sorts by updated, then year).
+# title, area and description are needed. status is stable, beta, alpha or archived. year starts the project and
+# updated is the year of the last release. pypi is the package name, github is owner/repository, and docs and site
+# are addresses.
+- title: "First library"
+  area: Forecasting
+  status: stable
+  year: 2023
+  updated: 2026
+  description: "One or two sentences on what the library does and who it is for."
+  pypi: sample-project
+  github: sample-owner/sample-project
+  docs: https://example.org/docs
+- title: "Second tool"
+  area: Tooling
+  status: beta
+  year: 2025
+  updated: 2026
+  description: "One or two sentences on what the tool does and who it is for."
+  github: sample-owner/sample-project
+- title: "An older project"
+  area: Research
+  status: archived
+  year: 2020
+  updated: 2022
+  description: "A project that is no longer developed, kept for reference."
+  github: sample-owner/sample-project

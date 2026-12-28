@@ -1,0 +1,11 @@
+```{=html}
+<ul class="kn-news">
+<% items.forEach((item) => { %>
+  <li>
+    <time><%= item.date %></time>
+<% if (item.category) { %>    <span class="kn-tag"><%= item.category %></span>
+<% } %>    <span class="kn-news-title"><% if (item.path) { %><a href="<%= item.path %>"><%= item.title %></a><% } else { %><%= item.title %><% } %></span>
+  </li>
+<% }) %>
+</ul>
+```

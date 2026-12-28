@@ -55,6 +55,8 @@ website:
         href: blog/index.qmd
       - text: "Projects"
         href: projects/index.qmd
+      - text: "Software"
+        href: software/index.qmd
       - text: "Talks"
         href: talks/index.qmd
       - text: "Publications"

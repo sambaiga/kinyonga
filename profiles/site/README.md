@@ -15,6 +15,8 @@ A personal website with a home page, an about page, a blog, projects, talks and 
 |---|---|
 | A blog post | Create `blog/posts/<name>/index.qmd` with `title`, `date`, `description` and `categories` |
 | A project | Create `projects/items/<name>.qmd` in the same way |
+| A piece of news | Add an entry to `news.yml` (date, title, a short category and a link); the home page shows the five newest |
+| A piece of software | Add an entry to `software/software.yml` (title, area, description, status, and optional PyPI, GitHub, docs and site links) |
 | A talk | Add an entry to `talks/talks.yml` (year, venue, type, topic, and optional slides, video and event links) |
 | A publication | Add an entry to `publications/publications.yml` (year, type, venue, and optional abstract, PDF, DOI and code links) |
 

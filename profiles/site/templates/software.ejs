@@ -1,0 +1,41 @@
+```{=html}
+<%
+  const STATUS = { stable: "Stable", beta: "Beta", alpha: "Alpha", archived: "Archived" };
+  const sorted = items.slice().sort((a, b) => (b.updated || b.year || 0) - (a.updated || a.year || 0));
+  const counts = {};
+  items.forEach((s) => { if (s.area) counts[s.area] = (counts[s.area] || 0) + 1; });
+  const areas = Object.keys(counts).sort();
+%>
+<div class="kn-list">
+<div class="kn-controls">
+  <nav class="kn-chips" aria-label="Area of the software">
+    <a href="#" data-chip="all" class="active" aria-pressed="true">All <span><%= items.length %></span></a>
+<% areas.forEach((a) => { %>
+    <a href="#" data-chip="<%= a %>" aria-pressed="false"><%= a %> <span><%= counts[a] %></span></a>
+<% }) %>
+  </nav>
+  <input type="search" class="kn-search" data-search placeholder="Search software" aria-label="Search software">
+</div>
+<p class="kn-status" aria-live="polite" data-status></p>
+<p class="kn-empty" data-empty hidden>No software matches the current filters.</p>
+
+<div class="kn-cards" data-list>
+<% sorted.forEach((s) => { %>
+  <article class="kn-card" data-item data-type="<%= s.area || '' %>" data-topic="">
+    <p class="kn-top">
+      <span class="kn-kind"><%= s.area || "" %></span>
+      <span><% if (s.status) { %><%= STATUS[s.status] || s.status %><% } %><% if (s.year) { %> · since <%= s.year %><% } %></span>
+    </p>
+    <h3 class="no-anchor"><%= s.title %></h3>
+    <p class="kn-desc"><%= s.description %></p>
+    <p class="kn-buttons">
+<% if (s.docs) { %>      <a class="kn-button kn-button--main" href="<%= s.docs %>"><i class="bi bi-book" aria-hidden="true"></i>Docs</a>
+<% } %><% if (s.pypi) { %>      <a class="kn-button" href="https://pypi.org/project/<%= s.pypi %>/"><i class="bi bi-box-seam" aria-hidden="true"></i>PyPI</a>
+<% } %><% if (s.github) { %>      <a class="kn-button" href="https://github.com/<%= s.github %>"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a>
+<% } %><% if (s.site) { %>      <a class="kn-button" href="<%= s.site %>"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Site</a>
+<% } %>    </p>
+  </article>
+<% }) %>
+</div>
+</div>
+```

@@ -686,3 +686,80 @@ figure figcaption,
     }
   }
 }
+
+// ── News on the home page and the software cards ─────────────────────────────
+
+.kn-news {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+
+  li {
+    align-items: baseline;
+    border-bottom: 1px solid $site-border;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding: 0.7rem 0;
+  }
+
+  time {
+    color: $site-muted;
+    flex: 0 0 7.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .kn-tag {
+    background: $site-accent-soft;
+    border: 1px solid $site-border;
+    border-radius: 999px;
+    color: $site-accent;
+    flex: 0 0 auto;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.1rem 0.65rem;
+  }
+
+  .kn-news-title {
+    flex: 1 1 14rem;
+
+    a {
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.kn-list .kn-cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  margin-top: 1rem;
+
+  .kn-card {
+    background: $site-surface;
+    border: 1px solid $site-border;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 1.2rem;
+
+    h3 {
+      font-size: 1.15rem;
+      margin: 0.3rem 0 0.4rem;
+    }
+
+    .kn-desc {
+      flex: 1 1 auto;
+      margin: 0 0 0.5rem;
+    }
+
+    .kn-top {
+      justify-content: space-between;
+    }
+  }
+}
