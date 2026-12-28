@@ -127,3 +127,52 @@ def test_an_image_inside_a_link_names_the_link(tmp_path: Path):
     write_site(tmp_path, GOOD.replace(">About<", '><img src="images/a.png" alt="Home">'))
     _, warnings = audit_page(tmp_path, tmp_path / "index.html", "me.github.io")
     assert not any("without text or a label" in warning for warning in warnings)
+
+
+def _project(tmp_path: Path) -> Path:
+    (tmp_path / "_quarto.yml").write_text(
+        "project:\n  output-dir: out\nwebsite:\n  site-url: https://me.github.io/site\n", encoding="utf-8"
+    )
+    write_site(tmp_path / "out")
+    return tmp_path
+
+
+def test_the_site_audit_command_reports_a_good_site_and_returns_zero(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    from kinyonga.sync import main
+
+    assert main(["site-audit", "--project", str(_project(tmp_path))]) == 0
+    assert "site audit passed" in capsys.readouterr().out
+
+
+def test_the_site_audit_command_prints_each_error_and_returns_one(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
+    from kinyonga.sync import main
+
+    project = _project(tmp_path)
+    (project / "out" / "robots.txt").unlink()
+    assert main(["site-audit", "--project", str(project)]) == 1
+    captured = capsys.readouterr()
+    assert "robots.txt is missing" in captured.err
+    assert "1 error(s)" in captured.out
+
+
+def test_the_site_audit_command_prints_warnings(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
+    from kinyonga.sync import main
+
+    project = _project(tmp_path)
+    page = project / "out" / "about.html"
+    page.write_text(page.read_text(encoding="utf-8").replace("<h2>Part</h2>", "<h4>Part</h4>"), encoding="utf-8")
+    assert main(["site-audit", "--project", str(project)]) == 0
+    assert "warning" in capsys.readouterr().out
+
+
+def test_the_site_clean_command_lists_what_it_cleaned(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
+    from kinyonga.sync import main
+
+    project = _project(tmp_path)
+    css = project / "out" / "site_libs" / "style.css"
+    css.write_text('@import url("https://fonts.googleapis.com/css?family=Lato");body{color:#000}', encoding="utf-8")
+    assert main(["site-clean", "--project", str(project)]) == 0
+    assert "cleaned" in capsys.readouterr().out
+    assert "googleapis" not in css.read_text(encoding="utf-8")
