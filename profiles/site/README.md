@@ -7,7 +7,7 @@ A personal website with a home page, an about page, a blog, projects, talks and 
 1. Put your name, email and links under `identity` in `profile.yml`.
 2. Set `site-url` and `repo-url` in `_quarto.yml` (a new project already has them) and the links in the navbar.
 3. Replace `assets/avatar.svg` with your photo and `images/social.png` (1200 by 630) with your own share card.
-4. Rewrite `index.qmd` and `about.qmd`. Delete the featured block on the home page if you have nothing to feature.
+4. Rewrite `index.qmd` and `about.qmd`. Edit the slides of the home page in `highlights.yml` and delete the file's entries if you have nothing to highlight.
 
 ## Add content
 
@@ -15,6 +15,9 @@ A personal website with a home page, an about page, a blog, projects, talks and 
 |---|---|
 | A blog post | Create `blog/posts/<name>/index.qmd` with `title`, `date`, `description` and `categories` |
 | A project | Create `projects/items/<name>.qmd` in the same way |
+| A highlight on the home page | Add a slide to `highlights.yml` (tag, title, description, link and an optional background image) |
+| A piece of news | Add an entry to `news.yml` (date, title, a short category and a link); the home page shows the five newest |
+| A piece of software | Add an entry to `software/software.yml` (title, area, description, status, and optional PyPI, GitHub, docs and site links) |
 | A talk | Add an entry to `talks/talks.yml` (year, venue, type, topic, and optional slides, video and event links) |
 | A publication | Add an entry to `publications/publications.yml` (year, type, venue, and optional abstract, PDF, DOI and code links) |
 
@@ -38,3 +41,7 @@ On Windows without `make`, use `uv run quarto preview` and `uv run quarto render
 1. Push the project to GitHub. Name the repository `<your-user>.github.io` for a site at the root of your address. Create the project under that name as well, so that `site-url` has no folder after it.
 2. Open **Settings > Pages** and choose **GitHub Actions** as the source.
 3. Push to `main`. The workflow builds the site, audits it and publishes it. A pull request builds and audits without publishing.
+
+## Design
+
+The look follows one small system, in `_extensions/kinyonga-site/scss/_site-tokens.scss`: a 1.25 type scale, an 8px spacing grid, three radii, a resting and a lifted shadow, and two motion speeds. Colours come only from the brand tokens, text pairs meet WCAG AA contrast in the light and the dark theme (`make check` tests them), every control is at least 2.25rem high, and motion stops for readers who ask for less of it. Change the brand in `brand.yml` rather than the theme files.

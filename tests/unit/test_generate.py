@@ -113,10 +113,26 @@ def test_a_new_onepager_project_has_its_page_filter_and_no_icons_and_passes_the_
 def test_a_new_site_project_has_its_pages_the_site_extension_and_the_owner_in_the_address(tmp_path: Path):
     project = Project("my-site", "site", owner="ada", author="Ada Example", email="ada@example.org")
     created = new_project(project, tmp_path / "my-site", git=False)
-    for page in ("index.qmd", "about.qmd", "404.qmd", "blog/index.qmd", "projects/index.qmd", "talks/index.qmd"):
+    for page in (
+        "index.qmd",
+        "about.qmd",
+        "404.qmd",
+        "blog/index.qmd",
+        "projects/index.qmd",
+        "talks/index.qmd",
+        "software/index.qmd",
+    ):
         assert (created / page).is_file()
     assert (created / "publications" / "publications.yml").is_file()
-    for template in ("talks.ejs", "publications.ejs", "listing.js"):
+    for template in (
+        "talks.ejs",
+        "publications.ejs",
+        "software.ejs",
+        "news.ejs",
+        "highlights.ejs",
+        "carousel.js",
+        "listing.js",
+    ):
         assert (created / "templates" / template).is_file()
     assert (created / "_extensions" / "kinyonga-site" / "scss" / "_site-rules.scss").is_file()
     assert (created / "_extensions" / "kinyonga-site" / "shared" / "_components.scss").is_file()

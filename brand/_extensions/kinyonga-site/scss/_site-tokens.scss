@@ -1,0 +1,38 @@
+// The design system of the site: type scale, spacing, radii, elevation and motion. The colours come from the brand
+// tokens; these values do not change between the light and the dark theme. Scale: type 1.25, spacing 8px grid.
+
+// Type: a 1.25 modular scale from a 1.05rem body, with a relaxed body line and tight headings.
+$font-size-base:     1.05rem;
+$line-height-base:   1.65;
+$h1-font-size:       2.25rem;
+$h2-font-size:       1.75rem;
+$h3-font-size:       1.35rem;
+$h4-font-size:       1.15rem;
+$h5-font-size:       1.05rem;
+$h6-font-size:       0.875rem;
+$headings-line-height: 1.25;
+
+// Spacing, on an 8px grid.
+$site-space-1: 0.25rem;
+$site-space-2: 0.5rem;
+$site-space-3: 1rem;
+$site-space-4: 1.5rem;
+$site-space-5: 2rem;
+$site-space-6: 3rem;
+$site-space-7: 4rem;
+
+// Radii.
+$site-radius:    0.5rem;
+$site-radius-lg: 0.75rem;
+$site-radius-xl: 1rem;
+
+// Elevation: cards rest on a low shadow and lift on hover.
+$site-shadow-base:  0 1px 3px rgba($kn-ink-deep, 0.10), 0 1px 2px rgba($kn-ink-deep, 0.06);
+$site-shadow-hover: 0 10px 15px -3px rgba($kn-ink-deep, 0.14), 0 4px 6px -4px rgba($kn-ink-deep, 0.10);
+
+// Motion: short for state changes, base for movement. Reduced motion switches both off in the rules.
+$site-fast: 0.15s;
+$site-base: 0.3s;
+
+// A target is at least 2.25rem high (WCAG 2.2 asks for 24px; this leaves room for a finger).
+$site-target: 2.25rem;

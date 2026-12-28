@@ -1,0 +1,18 @@
+# The slides of the carousel on the home page, in the order shown. Delete the file's entries to hide the carousel.
+# title and description are needed. tag is a short label (Award, Talk, Paper, Release), path is a link, action is the
+# text of the link, and image is a picture for the background (leave it out to use a brand colour).
+- tag: Release
+  title: "Released version 1.0 of a library"
+  description: "One or two sentences on what happened and why it matters to the people you work for."
+  path: software/index.qmd
+  action: "See the software"
+- tag: Talk
+  title: "Gave a talk at an event"
+  description: "One or two sentences on the topic of the talk and what the audience took away."
+  path: talks/index.qmd
+  action: "See the talks"
+- tag: Paper
+  title: "A paper was published"
+  description: "One or two sentences on the question the paper asks and what it finds."
+  path: publications/index.qmd
+  action: "Read the paper"

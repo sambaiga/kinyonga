@@ -6,14 +6,25 @@ page-layout: full
 toc: false
 body-classes: kn-home
 listing:
-  id: latest-posts
-  contents: blog/posts
-  type: grid
-  sort: "date desc"
-  max-items: 3
-  grid-columns: 3
-  fields: [image, title, date, description]
-  image-placeholder: assets/mark.svg
+  - id: highlights-listing
+    contents: highlights.yml
+    type: custom
+    template: templates/highlights.ejs
+    sort: false
+    fields: [tag, title, description, image, path, action]
+  - id: news-listing
+    contents: news.yml
+    type: custom
+    template: templates/news.ejs
+    sort: "date desc"
+    max-items: 5
+    page-size: 5
+    fields: [date, title, category, path]
+format:
+  kinyonga-site-html:
+    include-after-body:
+      - text: |
+          <script src="templates/carousel.js" defer></script>
 ---
 
 ::: {.kn-hero}
@@ -45,19 +56,10 @@ listing:
 :::
 :::
 
-::: {.kn-feature}
-<p class="kn-eyebrow">Featured</p>
-
-## The talk, post or project to start with
-
-One or two sentences on why it is worth a visit. Delete this block if you have nothing to feature.
-
-::: {.kn-actions}
-[See the talk](talks/index.qmd){.kn-primary}
-:::
+::: {#highlights-listing}
 :::
 
-## Latest from the blog
+## News
 
-::: {#latest-posts}
+::: {#news-listing}
 :::

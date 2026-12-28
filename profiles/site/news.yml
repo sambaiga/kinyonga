@@ -1,0 +1,18 @@
+# One entry for each piece of news. The home page shows the five newest.
+# date and title are needed. category is a short label (Talk, Paper, Software, Post, Award) and path is a link.
+- date: 2026-03-14
+  category: Talk
+  title: "Gave a talk at an event"
+  path: talks/index.qmd
+- date: 2026-02-01
+  category: Paper
+  title: "A paper was published"
+  path: publications/index.qmd
+- date: 2026-01-12
+  category: Software
+  title: "Released version 1.0 of a library"
+  path: software/index.qmd
+- date: 2026-01-05
+  category: Post
+  title: "Wrote the first post of the blog"
+  path: blog/posts/welcome/index.qmd

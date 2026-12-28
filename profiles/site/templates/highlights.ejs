@@ -1,0 +1,16 @@
+```{=html}
+<section class="kn-carousel" aria-roledescription="carousel" aria-label="Highlights">
+  <div class="kn-track">
+<% items.forEach((item, index) => { %>
+    <div class="kn-slide kn-slide-<%= index % 4 %>" role="group" aria-roledescription="slide" aria-label="<%= index + 1 %> of <%= items.length %>"<% if (item.image) { %> style="background-image: url('<%= item.image %>')"<% } %>>
+      <div class="kn-slide-body">
+<% if (item.tag) { %>        <span class="kn-slide-tag"><%= item.tag %></span>
+<% } %>        <h3 class="no-anchor"><%= item.title %></h3>
+        <p><%= item.description %></p>
+<% if (item.path) { %>        <a class="kn-slide-link" href="<%= item.path %>"><%= item.action || "Learn more" %><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+<% } %>      </div>
+    </div>
+<% }) %>
+  </div>
+</section>
+```
