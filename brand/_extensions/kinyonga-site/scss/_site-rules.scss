@@ -452,3 +452,237 @@ figure figcaption,
     line-height: 1;
   }
 }
+
+// ── Talks and publications: a list grouped by year ───────────────────────────
+
+.kn-list {
+  .kn-controls {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0.5rem 0 0.5rem;
+  }
+
+  .kn-chips {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    a {
+      background: $site-accent-soft;
+      border: 1px solid $site-border;
+      border-radius: 999px;
+      color: $site-accent;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.2rem 0.8rem;
+      text-decoration: none;
+
+      .bi {
+        margin-right: 0.35rem;
+      }
+
+      span {
+        color: $site-muted;
+        font-weight: 500;
+      }
+
+      &:hover,
+      &.active {
+        background: $site-accent;
+        color: $site-on-accent;
+
+        span {
+          color: inherit;
+        }
+      }
+    }
+  }
+
+  .kn-select,
+  .kn-search {
+    background: $site-surface;
+    border: 1px solid $site-border;
+    border-radius: 8px;
+    color: inherit;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.7rem;
+  }
+
+  .kn-search {
+    min-width: 12rem;
+  }
+
+  .kn-status,
+  .kn-empty {
+    color: $site-muted;
+    font-size: 0.85rem;
+    margin: 0 0 0.5rem;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .kn-year {
+    margin-top: 1.5rem;
+
+    > h2 {
+      border-bottom: 1px solid $site-border;
+      font-size: 1.4rem;
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.3rem;
+
+      span {
+        color: $site-muted;
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-left: 0.4rem;
+      }
+    }
+  }
+
+  .kn-row {
+    background: $site-surface;
+    border: 1px solid $site-border;
+    border-radius: 12px;
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+    padding: 1rem 1.1rem;
+
+    .kn-thumb {
+      border-radius: 8px;
+      flex: 0 0 10rem;
+      height: 7.5rem;
+      object-fit: cover;
+      width: 10rem;
+    }
+
+    .kn-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      line-height: 1.35;
+      margin: 0.25rem 0 0.4rem;
+    }
+  }
+
+  .kn-top {
+    align-items: baseline;
+    color: $site-muted;
+    display: flex;
+    font-size: 0.8rem;
+    font-weight: 600;
+    justify-content: space-between;
+    letter-spacing: 0.04em;
+    margin: 0;
+    text-transform: uppercase;
+
+    .kn-kind .bi {
+      margin-right: 0.35rem;
+    }
+
+    .kn-kind span::before {
+      content: "·";
+      margin: 0 0.4rem;
+    }
+  }
+
+  .kn-meta,
+  .kn-authors {
+    color: $site-muted;
+    font-size: 0.9rem;
+    margin: 0 0 0.4rem;
+
+    span {
+      display: inline-block;
+      margin-right: 1rem;
+    }
+
+    .bi {
+      margin-right: 0.35rem;
+    }
+  }
+
+  .kn-authors strong {
+    color: inherit;
+  }
+
+  .kn-abstract {
+    font-size: 0.9rem;
+    margin: 0.2rem 0 0.5rem;
+
+    summary {
+      color: $site-accent;
+      cursor: pointer;
+      font-weight: 600;
+    }
+  }
+
+  .kn-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .kn-button {
+    background: $site-pill;
+    border-radius: 8px;
+    color: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.3rem 0.75rem;
+    text-decoration: none;
+
+    .bi {
+      margin-right: 0.35rem;
+    }
+
+    span {
+      color: $site-muted;
+
+      &::before {
+        content: "·";
+        margin: 0 0.35rem;
+      }
+    }
+
+    &:hover {
+      color: $site-accent;
+    }
+
+    &--main {
+      background: $site-accent;
+      color: $site-on-accent;
+
+      span {
+        color: inherit;
+        opacity: 0.8;
+      }
+
+      &:hover {
+        color: $site-on-accent;
+        opacity: 0.9;
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    .kn-row {
+      flex-direction: column;
+
+      .kn-thumb {
+        flex-basis: auto;
+        height: auto;
+        width: 100%;
+      }
+    }
+  }
+}

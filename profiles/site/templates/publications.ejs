@@ -1,0 +1,70 @@
+```{=html}
+<%
+  const KINDS = {
+    journal: { label: "Journal", icon: "journal-text" },
+    conference: { label: "Conference", icon: "people" },
+    report: { label: "Report", icon: "file-earmark-text" }
+  };
+  const sorted = items.slice().sort((a, b) => b.year * 100 + (b.month || 0) - (a.year * 100 + (a.month || 0)));
+  const years = [...new Set(sorted.map((p) => p.year))];
+  const kindCounts = {};
+  const topicCounts = {};
+  items.forEach((p) => {
+    kindCounts[p.type] = (kindCounts[p.type] || 0) + 1;
+    if (p.topic) topicCounts[p.topic] = (topicCounts[p.topic] || 0) + 1;
+  });
+  const topics = Object.keys(topicCounts).sort();
+%>
+<div class="kn-list">
+<div class="kn-controls">
+  <nav class="kn-chips" aria-label="Type of publication">
+    <a href="#" data-chip="all" class="active" aria-pressed="true">All <span><%= items.length %></span></a>
+<% Object.keys(KINDS).filter((k) => kindCounts[k]).forEach((k) => { %>
+    <a href="#" data-chip="<%= k %>" aria-pressed="false"><i class="bi bi-<%= KINDS[k].icon %>" aria-hidden="true"></i><%= KINDS[k].label %> <span><%= kindCounts[k] %></span></a>
+<% }) %>
+  </nav>
+<% if (topics.length) { %>
+  <select class="kn-select" data-topic-select aria-label="Topic">
+    <option value="all">All topics</option>
+<% topics.forEach((topic) => { %>
+    <option value="<%= topic %>"><%= topic %> (<%= topicCounts[topic] %>)</option>
+<% }) %>
+  </select>
+<% } %>
+  <input type="search" class="kn-search" data-search placeholder="Search publications" aria-label="Search publications">
+</div>
+<p class="kn-status" aria-live="polite" data-status></p>
+<p class="kn-empty" data-empty hidden>No publication matches the current filters.</p>
+
+<div data-list>
+<% years.forEach((year) => { %>
+<section class="kn-year" data-group aria-label="<%= year %>">
+  <h2 class="no-anchor"><%= year %> <span data-count><%= sorted.filter((p) => p.year === year).length %></span></h2>
+<% sorted.filter((p) => p.year === year).forEach((p) => { %>
+  <article class="kn-row" data-item data-type="<%= p.type || '' %>" data-topic="<%= p.topic || '' %>">
+    <div class="kn-body">
+      <p class="kn-top">
+        <span class="kn-kind"><% if (KINDS[p.type]) { %><i class="bi bi-<%= KINDS[p.type].icon %>" aria-hidden="true"></i><%= KINDS[p.type].label %><% } %><% if (p.topic) { %><span><%= p.topic %></span><% } %><% if (p.status && p.status !== "Published") { %><span><%= p.status %></span><% } %></span>
+        <time><%= p.year %></time>
+      </p>
+      <h3 class="no-anchor"><%= p.title %></h3>
+      <p class="kn-authors"><%= String(p.authors).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>") %></p>
+      <p class="kn-meta"><span><i class="bi bi-journal-bookmark" aria-hidden="true"></i><%= p.venue %></span></p>
+<% if (p.abstract) { %>
+      <details class="kn-abstract"><summary>Abstract</summary><p><%= p.abstract %></p></details>
+<% } %><% if (p.pdf || p.doi || p.code || p.link) { %>
+      <p class="kn-buttons">
+<% if (p.pdf) { %>        <a class="kn-button kn-button--main" href="<%= p.pdf %>"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>PDF</a>
+<% } %><% if (p.doi) { %>        <a class="kn-button" href="https://doi.org/<%= p.doi %>"><i class="bi bi-fingerprint" aria-hidden="true"></i>DOI</a>
+<% } %><% if (p.code) { %>        <a class="kn-button" href="<%= p.code %>"><i class="bi bi-github" aria-hidden="true"></i>Code</a>
+<% } %><% if (p.link) { %>        <a class="kn-button" href="<%= p.link %>"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Link</a>
+<% } %>      </p>
+<% } %>
+    </div>
+  </article>
+<% }) %>
+</section>
+<% }) %>
+</div>
+</div>
+```

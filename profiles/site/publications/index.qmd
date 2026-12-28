@@ -1,15 +1,22 @@
 ---
 title: "Publications"
-description: "Papers, articles and reports."
+description: "Papers, articles and reports, with abstracts, PDFs and code."
 page-layout: full
 toc: false
 listing:
+  id: publications-listing
   contents: publications.yml
-  type: grid
-  grid-columns: 2
-  sort: "date desc"
-  categories: true
-  filter-ui: true
-  fields: [image, date, title, author, description, categories]
-  image-placeholder: ../assets/mark.svg
+  type: custom
+  template: ../templates/publications.ejs
+  sort: false
+  page-size: 1000
+  fields: [title, authors, year, month, type, topic, venue, status, abstract, pdf, doi, code, link]
+format:
+  kinyonga-site-html:
+    include-after-body:
+      - text: |
+          <script src="../templates/listing.js" defer></script>
 ---
+
+::: {#publications-listing}
+:::

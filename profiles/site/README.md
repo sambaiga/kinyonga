@@ -15,8 +15,10 @@ A personal website with a home page, an about page, a blog, projects, talks and 
 |---|---|
 | A blog post | Create `blog/posts/<name>/index.qmd` with `title`, `date`, `description` and `categories` |
 | A project | Create `projects/items/<name>.qmd` in the same way |
-| A talk | Add an entry to `talks/talks.yml` |
-| A publication | Add an entry to `publications/publications.yml` |
+| A talk | Add an entry to `talks/talks.yml` (year, venue, type, topic, and optional slides, video and event links) |
+| A publication | Add an entry to `publications/publications.yml` (year, type, venue, and optional abstract, PDF, DOI and code links) |
+
+Talks and publications are grouped by year, with chips for the type, a topic menu and a search box. Both pages read their data files, so you never edit the page itself. Put `**double asterisks**` around your own name in `authors` to show it in bold.
 
 Add `draft: true` to a post to keep it out of the published site.
 

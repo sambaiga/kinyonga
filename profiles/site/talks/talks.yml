@@ -1,12 +1,37 @@
-# One entry for each talk. `path` opens the slides or the video, `subtitle` is the event and the place, `image` is a
-# picture of the first slide (leave it out to show the brand mark) and `categories` are the chips that filter the page.
+# One entry for each talk, newest first or in any order (the page sorts by year and month).
+# title, year and venue are needed. month (1-12), type (conference, invited, teaching or poster), topic, place,
+# coauthors, pages (for example "21 slides"), slides (a PDF or a web page), video, link (the event page) and
+# thumb (a picture of the first slide) are optional.
 - title: "A talk title"
-  subtitle: "Event name, City"
-  date: 2026-03-14
-  categories: [conference, forecasting]
-  path: https://example.org/slides
-- title: "An earlier talk"
-  subtitle: "Another event, City"
-  date: 2025-06-02
-  categories: [invited, teaching]
-  path: https://example.org/slides-2
+  year: 2026
+  month: 3
+  type: conference
+  topic: Forecasting
+  venue: "Event name"
+  place: "City, Country"
+  coauthors: "with B. Coauthor"
+  pages: "21 slides"
+  slides: https://example.org/slides
+  video: https://example.org/video
+- title: "An invited talk"
+  year: 2025
+  month: 11
+  type: invited
+  topic: Energy
+  venue: "Another event"
+  place: "City, Country"
+  slides: https://example.org/slides-2
+  link: https://example.org/event
+- title: "A lecture"
+  year: 2025
+  month: 6
+  type: teaching
+  topic: Forecasting
+  venue: "A university"
+  slides: https://example.org/lecture
+- title: "A poster"
+  year: 2024
+  type: poster
+  topic: Energy
+  venue: "A workshop"
+  place: "City, Country"

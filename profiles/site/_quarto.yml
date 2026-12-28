@@ -9,6 +9,7 @@ project:
   brand: brand.yml
   resources:
     - robots.txt
+    - templates/listing.js
   # Repairs what the themes do to the rendered pages: the Google font import and two accessibility details.
   post-render:
     - uv run python -m tools.kn site-clean
