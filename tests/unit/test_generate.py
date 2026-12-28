@@ -73,6 +73,9 @@ def test_a_new_slides_project_has_its_deck_shared_components_and_timing_target(t
     assert (created / "_extensions" / "kinyonga-slides" / "scss" / "kinyonga-slides.scss").is_file()
     assert (created / "_extensions" / "kinyonga-slides" / "shared" / "_components.scss").is_file()
     assert not (created / "icons").exists()
+    assert "rendered_output/index.html" in (created / ".github" / "workflows" / "pages.yaml").read_text(
+        encoding="utf-8"
+    )
     assert check_project(created) == []
 
 
@@ -83,6 +86,7 @@ def test_a_new_book_project_has_chapters_the_book_extension_and_shared_component
     assert (created / "_extensions" / "kinyonga-book" / "scss" / "kinyonga-book.scss").is_file()
     assert (created / "_extensions" / "kinyonga-book" / "shared" / "_components.scss").is_file()
     assert (created / "_extensions" / "kinyonga-book" / "tokens" / "colors.typ").is_file()
+    assert "kinyonga-book-html" in (created / ".github" / "workflows" / "pages.yaml").read_text(encoding="utf-8")
     assert check_project(created) == []
 
 
