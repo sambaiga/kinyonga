@@ -78,7 +78,7 @@ jobs:
           cp -R "$RUNNER_TEMP/samples/sample-site/rendered_output/." "$site/site/"
           touch "$site/.nojekyll"
           echo "SITE=$site" >> "$GITHUB_ENV"
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
         with:
           path: ${{ env.SITE }}
 
