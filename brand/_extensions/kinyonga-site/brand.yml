@@ -90,6 +90,15 @@ color:
     night-amber: "#3A2E0A"
     blue-ice: "#BFDBFE"
     red-light: "#F87171"
+    # Figure series of the umeme book and of pweza (the figure library): a supporting series, the interval band, a light
+    # fill and a darker shade of the highlight, and two greys for context marks and muted text. The subject, the highlight
+    # and the ink of a figure are blue, orange and ink above.
+    figure-sky: "#81B4D0"
+    figure-band: "#C0DAE8"
+    figure-orange-light: "#F0B094"
+    figure-rust: "#983D21"
+    figure-grey: "#CED4DA"
+    figure-grey-dark: "#6B7280"
   foreground: ink
   background: white
   primary: blue
