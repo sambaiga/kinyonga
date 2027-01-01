@@ -38,7 +38,7 @@ color:
     orange-ink: "#A94A1E"
     orange-soft: "#FBEBE4"
     success: "#059669"
-    danger: "#DC2626"
+    danger: "#A31515"
     # Site accents and tints of the umeme web book (its brand.scss), kept as named tokens so no theme file writes a hex.
     sky-bright: "#38BDF8"
     ink-deep: "#0F172A"
